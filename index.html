@@ -1,323 +1,84 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Double M | Engineering · Contracting · Design</title>
-<meta name="description" content="Double M engineering, contracting, interior and exterior design, fit-out and project delivery in Qatar." />
-<link rel="icon" href="favicon.svg" type="image/svg+xml" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
-<style>
-:root{--ink:#121415;--paper:#f7f3ec;--cream:#fbf8f2;--dark:#111313;--gold:#b99a68;--gold2:#d8bf94;--muted:#6f6b63;--line:rgba(18,20,21,.14);--max:min(1380px,calc(100% - 48px));--radius:18px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;overflow-x:hidden}a{text-decoration:none;color:inherit}img{display:block;width:100%}button,input,select,textarea{font:inherit}button{cursor:pointer}
-.wrap{width:var(--max);margin:auto}
-header{position:fixed;left:0;right:0;top:0;z-index:60;background:rgba(12,14,14,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.09)}
-.nav{height:92px;display:flex;align-items:center;justify-content:space-between;gap:24px;color:#fff}.brand{display:flex;align-items:center;gap:14px}.brand img{width:54px;height:54px}.brand strong{display:block;font-family:Manrope;font-size:15px;letter-spacing:.18em}.brand small{display:block;font-size:8px;letter-spacing:.17em;opacity:.58;margin-top:4px}
-.links{display:flex;gap:26px;font-size:13px;opacity:.86}.quote{border:1px solid rgba(255,255,255,.28);padding:12px 18px;font-size:12px;letter-spacing:.06em}
-.hero{min-height:860px;display:flex;align-items:end;position:relative;color:#fff;background:#111}.hero-bg{position:absolute;inset:0;background:url('images/hero.jpg') center/cover no-repeat}.hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,8,8,.88),rgba(7,8,8,.56) 46%,rgba(7,8,8,.18)),linear-gradient(0deg,rgba(7,8,8,.55),transparent 44%)}.hero .wrap{position:relative;z-index:2;padding:180px 0 78px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
-h1,h2,h3,h4{font-family:Manrope;letter-spacing:-.05em;margin:0}.hero h1{font-size:clamp(58px,7vw,100px);line-height:.95;max-width:920px;margin:18px 0}.hero p{font-size:18px;line-height:1.7;max-width:640px;color:rgba(255,255,255,.78)}
-.actions{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}.btn{border:0;padding:15px 22px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:12px}.gold{background:var(--gold);color:#111}.dark{background:#171918;color:#fff;border:1px solid rgba(255,255,255,.18)}
-.stats{background:#fff;border-bottom:1px solid var(--line)}.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}.stat{padding:30px 28px;border-right:1px solid var(--line)}.stat:last-child{border-right:0}.stat strong{display:block;font-family:Manrope;font-size:30px}.stat span{display:block;font-size:12px;color:var(--muted);margin-top:6px}
-.section{padding:104px 0}.head{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:end;margin-bottom:40px}.head h2{font-size:clamp(42px,5vw,68px);line-height:1}.head p{color:var(--muted);line-height:1.75;max-width:560px}
-.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:stretch}.about-copy{background:#fff;border:1px solid var(--line);padding:34px;border-radius:var(--radius)}.about-copy h3{font-size:30px;margin:12px 0 18px}.about-copy p{color:var(--muted);line-height:1.8}.about-points{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}.point{border-top:1px solid var(--line);padding-top:12px;font-size:14px}.about-visual{position:relative;overflow:hidden;border-radius:var(--radius);min-height:420px}.about-visual img{height:100%;object-fit:cover}
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.service{position:relative;min-height:360px;overflow:hidden;background:#111;cursor:pointer;border-radius:var(--radius)}.service img{position:absolute;inset:0;height:100%;object-fit:cover;transition:.45s}.service:hover img{transform:scale(1.03)}.service:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,9,9,.88),rgba(8,9,9,.08) 68%)}.service-copy{position:absolute;z-index:2;left:24px;right:24px;bottom:22px;color:#fff}.service-copy small{letter-spacing:.18em;font-size:9px;color:#dbc9aa}.service-copy h3{font-size:30px;line-height:1.03;margin:8px 0}.service-copy p{font-size:12px;color:rgba(255,255,255,.7);margin:0 0 14px}.linkline{display:inline-flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,.46);padding-bottom:3px;font-size:11px;letter-spacing:.08em}
-.panel-dark{background:#111;color:#fff}.panel-dark .head p{color:rgba(255,255,255,.64)}
-.gallery-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.gallery-card{background:#fff;color:var(--ink);border-radius:var(--radius);overflow:hidden;cursor:pointer;position:relative;border:1px solid rgba(0,0,0,.05)}.gallery-card.dark{background:#1a1b1b;color:#fff;border-color:rgba(255,255,255,.08)}.gallery-card img{height:260px;object-fit:cover}.gallery-card .copy{padding:18px}.gallery-card .copy h3{font-size:24px}.gallery-card .copy p{margin:8px 0 0;font-size:13px;line-height:1.7;color:inherit;opacity:.7}.tag{display:inline-block;padding:8px 11px;border:1px solid rgba(255,255,255,.17);font-size:10px;letter-spacing:.15em;margin-top:12px}.gallery-card:not(.dark) .tag{border-color:var(--line)}
-.materials-preview{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.material{cursor:pointer;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)}.material img{height:190px;object-fit:cover}.material span{display:block;padding:12px 14px;font-size:12px;font-weight:600}
-.compare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.compare-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.compare-card .pair{display:grid;grid-template-columns:1fr 1fr}.compare-card .pair img{height:220px;object-fit:cover}.compare-card .labels{display:flex;justify-content:space-between;padding:10px 14px;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--muted)}.compare-card h4{padding:0 14px 14px;font-size:20px}
-.tour-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tour-card{background:#161818;color:#fff;padding:14px;border-radius:var(--radius)}.tour-card h3{font-size:26px;margin:10px 0 14px}.pano{height:420px;background:#222;border-radius:12px;overflow:hidden}
-.contact{background:#171918;color:#fff}.contact-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:70px}.contact h2{font-size:clamp(46px,5vw,72px);line-height:.98}.contact p{color:rgba(255,255,255,.66);max-width:540px;line-height:1.8}.contact-list{margin-top:26px;border-top:1px solid rgba(255,255,255,.12)}.contact-list div{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)}.contact-list strong{display:block;margin-bottom:6px}.inquiry-box{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);padding:28px;border-radius:var(--radius)}.inquiry-box h3{font-size:30px;margin-bottom:8px}.inquiry-box p{margin:0 0 18px}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:12px;color:rgba(255,255,255,.66)}.field input,.field select,.field textarea{background:#111;border:1px solid rgba(255,255,255,.12);color:#fff;padding:14px 14px;border-radius:12px;outline:none}.field textarea{min-height:130px;resize:vertical}.field.full{grid-column:1/-1}.form-note{display:block;color:rgba(255,255,255,.46);font-size:11px;margin-top:12px;line-height:1.6}
-footer{background:#0f1010;color:#fff;padding:26px 0;font-size:11px;opacity:.9}.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center}
-/* gallery modal */
-.modal{position:fixed;inset:0;z-index:100;display:none;background:rgba(5,6,6,.97);color:#fff}.modal.open{display:block}.modal-inner{height:100%;max-width:1540px;margin:auto;padding:22px 28px;display:grid;grid-template-rows:auto auto 1fr}.modal-top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:10px}.modal-title h2{font-size:clamp(30px,4vw,54px)}.modal-title p{margin:6px 0 0;font-size:12px;color:rgba(255,255,255,.62);max-width:740px}.close{width:50px;height:50px;border:1px solid rgba(255,255,255,.22);background:none;color:#fff;font-size:26px;border-radius:14px}
-.filterbar{display:flex;gap:8px;flex-wrap:wrap;padding:6px 0 18px}.filterchip{padding:10px 14px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:none;color:#fff;font-size:12px}.filterchip.active{background:var(--gold);border-color:var(--gold);color:#111;font-weight:700}
-.modal-body{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;min-height:0}.stage-wrap{position:relative;background:#101112;border:1px solid rgba(255,255,255,.08);border-radius:18px;overflow:hidden}.stage{position:absolute;inset:0;display:grid;place-items:center;padding:18px}.stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:12px}.navbtn{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:64px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.45);color:#fff;font-size:28px;border-radius:14px}.prev{left:14px}.next{right:14px}.caption{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(0,0,0,.55);padding:13px 14px;border-radius:14px;font-size:12px;line-height:1.5}.thumb-panel{min-height:0;display:flex;flex-direction:column}.thumb-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;overflow:auto;padding-right:4px}.thumb{background:#111;border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;text-align:left;padding:0;color:#fff}.thumb img{height:170px;object-fit:cover}.thumb .tcopy{padding:10px 12px}.thumb strong{display:block;font-size:15px}.thumb span{display:block;margin-top:4px;font-size:11px;color:rgba(255,255,255,.58)}.thumb.active{outline:2px solid var(--gold)}
-@media(max-width:1100px){.gallery-strip{grid-template-columns:repeat(2,1fr)}.materials-preview{grid-template-columns:repeat(3,1fr)}.services{grid-template-columns:1fr 1fr}.modal-body{grid-template-columns:1fr}.stage-wrap{min-height:48vh}.thumb-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:900px){.links{display:none}.head,.about-grid,.contact-grid{grid-template-columns:1fr}.stats .wrap{grid-template-columns:1fr 1fr}.tour-grid,.compare-grid{grid-template-columns:1fr}.hero{min-height:760px}.hero .wrap{padding-top:160px}.service{min-height:320px}}
-@media(max-width:600px){:root{--max:calc(100% - 28px)}.nav{height:78px}.brand small,.quote{display:none}.hero h1{font-size:52px}.stats .wrap,.services,.gallery-strip,.materials-preview,.form-grid,.thumb-grid{grid-template-columns:1fr}.section{padding:78px 0}.modal-inner{padding:14px}.thumb img{height:150px}.about-points{grid-template-columns:1fr}.gallery-card img{height:220px}}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Double M | Engineering, Contracting & Design in Qatar</title>
+<meta name="description" content="Double M brings engineering, contracting, interior and exterior design together for a coordinated project journey in Qatar. Explore our capabilities and discuss your project.">
+<meta name="theme-color" content="#171917">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Double M | Engineering, Contracting & Design">
+<meta property="og:description" content="One coordinated journey from concept to project delivery in Qatar.">
+<meta property="og:image" content="images/hero.webp">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="images/hero.webp" fetchpriority="high">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Double M","email":"mahfz@hotmail.com","telephone":"+97477889531","areaServed":{"@type":"Country","name":"Qatar"},"description":"Engineering, contracting, interior and exterior design."}</script>
 </head>
 <body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#home"><img src="images/logo-mark.svg" alt="Double M"><div><strong>DOUBLE M</strong><small>ENGINEERING · CONTRACTING · DESIGN</small></div></a>
-    <nav class="links"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#materials">Materials</a><a href="#tour">360° Tour</a><a href="#contact">Contact</a></nav>
-    <a class="quote" href="#contact">GET A QUOTE ↗</a>
+<a class="skip" href="#main" data-key="skip">Skip to content</a>
+<header class="header" id="top">
+  <div class="shell nav">
+    <a class="brand" href="#home" aria-label="Double M home"><img src="favicon.svg" alt="" width="48" height="48"><span><strong>DOUBLE M</strong><small data-key="brandline">ENGINEERING • CONTRACTING • DESIGN</small></span></a>
+    <button class="menu" id="menuButton" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span><span class="sr" data-key="menu">Menu</span></button>
+    <nav class="links" id="navLinks" aria-label="Main navigation"><a href="#about" data-key="navAbout">About</a><a href="#services" data-key="navServices">Services</a><a href="#projects" data-key="navProjects">Projects</a><a href="#materials" data-key="navMaterials">Materials</a><a href="#tour" data-key="navTour">360° Tour</a><a href="#contact" data-key="navContact">Contact</a></nav>
+    <div class="nav-actions"><button class="lang" id="language" aria-label="Switch to Arabic">العربية</button><a class="nav-cta" href="#contact" data-key="quote">Get a quote</a></div>
   </div>
 </header>
-
+<main id="main">
 <section class="hero" id="home">
-  <div class="hero-bg"></div>
-  <div class="wrap">
-    <div class="eyebrow">SPACES THAT INSPIRE</div>
-    <h1>Engineering.<br>Designing.<br>Building better lives.</h1>
-    <p>A fully integrated engineering, contracting and design company delivering thoughtful interiors, distinctive exteriors and disciplined project execution across Qatar.</p>
-    <div class="actions"><a class="btn gold" href="#services">EXPLORE SERVICES ↗</a><a class="btn dark" href="#contact">START AN INQUIRY</a></div>
+  <img class="hero-img" src="images/hero.webp" alt="" width="1600" height="900" fetchpriority="high">
+  <div class="hero-shade"></div><div class="shell hero-inner">
+    <div class="hero-text"><p class="overline hero-over" data-key="heroOver">ENGINEERING & DESIGN · QATAR</p><h1 data-key="heroTitle">Spaces designed.<br>Projects delivered.</h1><p class="hero-description" data-key="heroDesc">Integrated engineering, contracting and design. From the first idea to the final detail, one team brings your vision to life.</p><div class="actions"><a class="button gold" href="#contact" data-key="start">Start your project <span>↗</span></a><a class="button ghost" href="#projects" data-key="explore">Explore our concepts</a></div></div>
+    <p class="hero-credit" data-key="conceptLabel">Architectural design concept</p>
   </div>
 </section>
-
-<div class="stats"><div class="wrap">
-  <div class="stat"><strong>Design</strong><span>Interior + exterior direction</span></div>
-  <div class="stat"><strong>Engineer</strong><span>Coordination + technical review</span></div>
-  <div class="stat"><strong>Build</strong><span>Contracting + fit-out execution</span></div>
-  <div class="stat"><strong>Deliver</strong><span>One coordinated project journey</span></div>
-</div></div>
-
-<section class="section" id="about">
-  <div class="wrap">
-    <div class="head">
-      <div><div class="eyebrow">ABOUT DOUBLE M</div><h2>Design intent carried through every stage.</h2></div>
-      <p>Double M brings engineering discipline, construction know-how and design sensitivity into one coordinated workflow. Every section below opens a dedicated gallery with its own set of images, so the visual story stays distinct.</p>
-    </div>
-    <div class="about-grid">
-      <div class="about-copy">
-        <div class="eyebrow">ONE TEAM</div>
-        <h3>From concept direction to project delivery.</h3>
-        <p>Use the site as a visual profile: browse dedicated galleries for interiors, exteriors, contracting, fit-out, materials and project consultation, then submit a customer inquiry with the service you need.</p>
-        <div class="about-points">
-          <div class="point"><strong>Interior Design</strong><br>Layouts, materials, lighting, joinery and styling.</div>
-          <div class="point"><strong>Exterior Design</strong><br>Façades, pools, entrances, landscape and outdoor living.</div>
-          <div class="point"><strong>Contracting</strong><br>Execution, supervision, progress and quality control.</div>
-          <div class="point"><strong>Advisory</strong><br>Project management, consultation and technical review.</div>
-        </div>
-      </div>
-      <div class="about-visual"><img src="images/about.jpg" alt="Double M design office"></div>
-    </div>
+<section class="intro" id="about">
+  <div class="shell intro-grid"><div class="intro-photo"><img src="images/about.webp" width="1200" height="900" loading="lazy" alt="Illustrative architectural studio design review"><span class="photo-label" data-key="conceptLabel">Architectural design concept</span></div>
+    <div class="intro-copy"><p class="overline" data-key="aboutOver">ABOUT DOUBLE M</p><h2 data-key="aboutTitle">One vision.<br>Every stage.</h2><p data-key="aboutBody">We bring technical expertise, thoughtful design and coordinated construction together to simplify the journey from concept to handover. Our approach keeps design intent, materials and project execution connected.</p><div class="benefits"><div><strong data-key="benefit1">Clarity</strong><span data-key="benefit1d">Clear scope and communication.</span></div><div><strong data-key="benefit2">Control</strong><span data-key="benefit2d">Coordinated planning and delivery.</span></div><div><strong data-key="benefit3">Craft</strong><span data-key="benefit3d">Care in every material and detail.</span></div></div><a class="text-link" href="company-profile.pdf" target="_blank" rel="noopener" data-key="profile">View company profile PDF ↗</a></div>
   </div>
 </section>
-
-<section class="section" id="services">
-  <div class="wrap">
-    <div class="head">
-      <div><div class="eyebrow">OUR SERVICES</div><h2>Press any section to open a full gallery.</h2></div>
-      <p>Each service card uses its own preview image and opens a larger gallery of different pictures and design directions. Images are not reused across the other sections.</p>
+<section class="section services-section" id="services"><div class="shell"><div class="section-heading"><div><p class="overline" data-key="servicesOver">OUR CAPABILITIES</p><h2 data-key="servicesTitle">Expertise, connected.</h2></div><p data-key="servicesDesc">From engineering and design to construction and finishing, explore the services that support each phase of your project.</p></div><div class="service-grid" id="servicesGrid"></div></div></section>
+<section class="section projects-section" id="projects"><div class="shell"><div class="section-heading"><div><p class="overline" data-key="projectsOver">DESIGN INSPIRATION</p><h2 data-key="projectsTitle">Spaces to imagine.</h2></div><p data-key="projectsDesc">Discover 42 design references across six collections, from homes and villas to hotels, offices, gardens and interiors. Select a collection to explore seven distinct ideas. These illustrative design studies are not photographs of completed Double M projects.</p></div><div class="projects-grid" id="projectsGrid"></div><div class="section-action"><button class="button outline" id="allProjects" data-key="allProjects">Browse all concept studies ↗</button></div></div></section>
+<section class="section process-section" id="process"><div class="shell"><div class="section-heading"><div><p class="overline" data-key="processOver">OUR APPROACH</p><h2 data-key="processTitle">From idea to handover.</h2></div><p data-key="processDesc">A clear process helps align expectations, design decisions and execution.</p></div><div class="steps" id="processGrid"></div></div></section>
+<section class="section materials-section" id="materials"><div class="shell"><div class="section-heading"><div><p class="overline" data-key="materialsOver">MATERIALS & FINISHES</p><h2 data-key="materialsTitle">Considered in every detail.</h2></div><p data-key="materialsDesc">Browse 80 visual finish references across eight categories. Select a category to compare 10 options. Final selections depend on sample approval and availability.</p></div><div class="materials-grid" id="materialsGrid"></div></div></section>
+<section class="section compare-section" id="before-after"><div class="shell compare-layout"><div><p class="overline" data-key="transformOver">TRANSFORMATION</p><h2 data-key="transformTitle">Imagine the potential.</h2><p data-key="transformDesc">Explore an illustrative renovation concept. Drag the control to compare the unfinished room and the envisioned finish.</p><p class="note" data-key="transformNote">Illustrative comparison, not a documented project.</p></div><div class="comparison"><img src="images/after.webp" alt="Concept of a finished room" loading="lazy" width="800" height="900"><div class="before-layer" id="beforeLayer"><img src="images/before.webp" alt="Concept of room before renovation" loading="lazy" width="800" height="900"></div><div class="compare-line" id="compareLine"><span>↔</span></div><span class="compare-label before-label" data-key="before">Before</span><span class="compare-label after-label" data-key="after">After</span><input type="range" id="comparison" min="0" max="100" value="50" aria-label="Before and after comparison"></div></div></section>
+<section class="section tour-section" id="tour"><div class="shell">
+<div class="section-heading"><div><p class="overline" data-key="tourOver">VIRTUAL HOUSE TOUR</p><h2 data-key="tourTitle">Discover the whole home.</h2></div><p data-key="tourDesc">Explore eight linked interior and exterior spaces. Choose a room, look around in 360°, and continue to a connected space.</p></div>
+<div class="house-tour">
+  <div class="house-view">
+    <div class="panorama house-panorama" id="housePanorama">
+      <img id="tourPreview" src="images/tour-entrance-outside.webp" alt="Front entrance design concept" loading="lazy">
+      <button class="tour-start" id="tourStart" data-key="launch">Start house tour ↗</button>
+      <div id="tourStatus" class="tour-status" role="status" hidden></div>
+      <button type="button" class="tour-fullscreen" id="tourFullscreen" aria-label="Fullscreen tour" title="Fullscreen tour" hidden>⛶</button><div class="fullscreen-exits" id="fullscreenExits" aria-label="Connected spaces"></div>
     </div>
-    <div class="services">
-      <article class="service" data-gallery="engineering"><img src="images/engineering-01.jpg" alt="Engineering & Coordination"><div class="service-copy"><small>01 / ENGINEERING</small><h3>Engineering & Coordination</h3><p>Planning, technical review, design development and site coordination.</p><span class="linkline">OPEN GALLERY ↗</span></div></article>
-      <article class="service" data-gallery="contracting"><img src="images/contracting-01.jpg" alt="General Contracting"><div class="service-copy"><small>02 / CONTRACTING</small><h3>General Contracting</h3><p>Execution, progress, supervision and controlled site delivery.</p><span class="linkline">OPEN GALLERY ↗</span></div></article>
-      <article class="service" data-gallery="interior"><img src="images/interior-01.jpg" alt="Interior Design"><div class="service-copy"><small>03 / INTERIOR</small><h3>Interior Design</h3><p>Living spaces, kitchens, bedrooms, majlis and custom detailing.</p><span class="linkline">OPEN GALLERY ↗</span></div></article>
-      <article class="service" data-gallery="exterior"><img src="images/exterior-01.jpg" alt="Exterior Design"><div class="service-copy"><small>04 / EXTERIOR</small><h3>Exterior & Façade Design</h3><p>Villa architecture, pools, entrances, facades and landscaping.</p><span class="linkline">OPEN GALLERY ↗</span></div></article>
-      <article class="service" data-gallery="fitout"><img src="images/fitout-01.jpg" alt="Fit-Out & Renovation"><div class="service-copy"><small>05 / FIT-OUT</small><h3>Fit-Out & Renovation</h3><p>Finishing works, joinery, lighting and transformation stages.</p><span class="linkline">OPEN GALLERY ↗</span></div></article>
-      <article class="service" data-gallery="consultation"><img src="images/consultation.jpg" alt="Project Management & Consultation"><div class="service-copy"><small>06 / ADVISORY</small><h3>Project Management & Consultation</h3><p>Design review, project planning, material direction and inquiry support.</p><span class="linkline">OPEN GALLERY ↗</span></div></article>
+    <div class="scene-bar">
+      <div><h3 id="roomTitle">Front entrance</h3><p id="roomCount" aria-live="polite">1 / 8</p></div>
+      <div class="scene-arrows"><button id="tourPrev" type="button" aria-label="Previous space">←</button><button id="tourNext" type="button" aria-label="Next space">→</button></div>
     </div>
+    <div class="scene-exits"><span data-key="connectedRooms">Continue to</span><div id="sceneExits"></div></div>
   </div>
-</section>
-
-<section class="section panel-dark" id="projects">
-  <div class="wrap">
-    <div class="head">
-      <div><div class="eyebrow">PROJECT COLLECTIONS</div><h2>More than one villa. More than one design direction.</h2></div>
-      <p>Open the Villas collection to browse multiple homes and project visuals instead of a single repeated image.</p>
-    </div>
-    <div class="gallery-strip">
-      <article class="gallery-card" data-gallery="projects" data-filter="Villas"><img src="images/project-villa-01.png" alt="Villas"><div class="copy"><h3>Villas</h3><p>Multiple villa concepts and residential facades.</p><span class="tag">VIEW VILLA GALLERY</span></div></article>
-      <article class="gallery-card" data-gallery="projects" data-filter="Poolside"><img src="images/project-villa-02.png" alt="Poolside"><div class="copy"><h3>Poolside</h3><p>Outdoor living, resort-style edges and pool compositions.</p><span class="tag">VIEW POOLSIDE</span></div></article>
-      <article class="gallery-card" data-gallery="projects" data-filter="Sunset"><img src="images/project-villa-03.png" alt="Sunset residences"><div class="copy"><h3>Sunset Residences</h3><p>Warm evening atmospheres and luxury exterior presentations.</p><span class="tag">VIEW SUNSET GALLERY</span></div></article>
-      <article class="gallery-card" data-gallery="projects" data-filter="Coastal"><img src="images/project-villa-04.png" alt="Coastal"><div class="copy"><h3>Coastal Homes</h3><p>Sea-facing residential concepts with expansive views.</p><span class="tag">VIEW COASTAL GALLERY</span></div></article>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="materials">
-  <div class="wrap">
-    <div class="head">
-      <div><div class="eyebrow">MATERIALS & FINISHES</div><h2>Choose a material type and browse more than one option.</h2></div>
-      <p>If you press Marble, you’ll see multiple marble images. The same applies to wood, metal, lighting, glass, fabric and joinery.</p>
-    </div>
-    <div class="materials-preview">
-      <div class="material" data-gallery="materials" data-filter="Marble"><img src="images/material-marble.jpg" alt="Marble"><span>Marble</span></div>
-      <div class="material" data-gallery="materials" data-filter="Stone"><img src="images/material-stone.jpg" alt="Stone"><span>Stone</span></div>
-      <div class="material" data-gallery="materials" data-filter="Wood"><img src="images/material-timber.jpg" alt="Wood"><span>Wood</span></div>
-      <div class="material" data-gallery="materials" data-filter="Metal"><img src="images/material-metal.jpg" alt="Metal"><span>Metal</span></div>
-      <div class="material" data-gallery="materials" data-filter="Lighting"><img src="images/material-lighting.jpg" alt="Lighting"><span>Lighting</span></div>
-      <div class="material" data-gallery="materials" data-filter="Fabric"><img src="images/material-fabric-detail.jpg" alt="Fabric"><span>Fabric</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="section panel-dark" id="before-after">
-  <div class="wrap">
-    <div class="head">
-      <div><div class="eyebrow">BEFORE & AFTER</div><h2>Transformation with visible change.</h2></div>
-      <p>Customer-facing comparison visuals to show how unfinished spaces can become refined interiors and finished homes.</p>
-    </div>
-    <div class="compare-grid">
-      <article class="compare-card"><div class="pair"><img src="images/before.jpg" alt="Before interior"><img src="images/after.jpg" alt="After interior"></div><div class="labels"><span>BEFORE</span><span>AFTER</span></div><h4>Interior Transformation</h4></article>
-      <article class="compare-card"><div class="pair"><img src="images/contracting-05.png" alt="Before exterior"><img src="images/fitout-06.png" alt="After finishing"></div><div class="labels"><span>BEFORE</span><span>AFTER</span></div><h4>Construction to Fit-Out</h4></article>
-      <article class="compare-card"><div class="pair"><img src="images/contracting-06.png" alt="Before shell"><img src="images/project-villa.jpg" alt="After project visual"></div><div class="labels"><span>BEFORE</span><span>AFTER</span></div><h4>Shell to Residential Concept</h4></article>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="tour">
-  <div class="wrap">
-    <div class="head">
-      <div><div class="eyebrow">360° VIRTUAL TOUR</div><h2>Walk through the space.</h2></div>
-      <p>Immersive interior and exterior panoramas reserved only for the 360° experience.</p>
-    </div>
-    <div class="tour-grid">
-      <div class="tour-card"><h3>Interior 360°</h3><div id="panoInterior" class="pano"></div></div>
-      <div class="tour-card"><h3>Exterior 360°</h3><div id="panoExterior" class="pano"></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="section contact" id="contact">
-  <div class="wrap contact-grid">
-    <div>
-      <div class="eyebrow">CUSTOMER INQUIRY</div>
-      <h2>Start your project inquiry.</h2>
-      <p>Use the form to tell Double M what you need—interior design, exterior design, contracting, fit-out, materials consultation or full project management.</p>
-      <div class="contact-list">
-        <div><strong>Location</strong>Doha, Qatar</div>
-        <div><strong>Email</strong>Replace with your company email</div>
-        <div><strong>Phone / WhatsApp</strong>Replace with your company number</div>
-        <div><strong>Company Profile</strong><a href="company-profile.pdf" target="_blank">Download PDF ↗</a></div>
-      </div>
-    </div>
-    <div class="inquiry-box">
-      <div class="eyebrow">GET A QUOTE</div>
-      <h3>Customer Inquiry Form</h3>
-      <p>Collect project details directly from potential clients.</p>
-      <form onsubmit="event.preventDefault()">
-        <div class="form-grid">
-          <div class="field"><label>Full Name</label><input type="text" placeholder="Your name"></div>
-          <div class="field"><label>Phone Number</label><input type="tel" placeholder="+974 ..."></div>
-          <div class="field"><label>Email Address</label><input type="email" placeholder="name@email.com"></div>
-          <div class="field"><label>Location</label><input type="text" placeholder="Doha / Lusail / Al Wakrah"></div>
-          <div class="field"><label>Service Required</label><select><option>Interior Design</option><option>Exterior Design</option><option>General Contracting</option><option>Fit-Out & Renovation</option><option>Materials Consultation</option><option>Project Management</option><option>Full Design & Build</option></select></div>
-          <div class="field"><label>Project Type</label><select><option>Villa</option><option>Apartment</option><option>Office</option><option>Retail</option><option>Hospitality</option><option>Other</option></select></div>
-          <div class="field"><label>Estimated Budget</label><select><option>Under QAR 250,000</option><option>QAR 250,000 – 1M</option><option>QAR 1M – 3M</option><option>QAR 3M+</option></select></div>
-          <div class="field"><label>Preferred Timeline</label><select><option>As soon as possible</option><option>Within 1 month</option><option>Within 3 months</option><option>Flexible</option></select></div>
-          <div class="field full"><label>Project Brief</label><textarea placeholder="Tell us about the style, scope, spaces and goals for your project."></textarea></div>
-        </div>
-        <div class="actions" style="margin-top:18px"><button class="btn gold" type="submit">SEND INQUIRY ↗</button></div>
-        <small class="form-note">This is a styled website form for GitHub Pages. To make it send real submissions, connect it later to Formspree, EmailJS or your preferred backend.</small>
-      </form>
-    </div>
-  </div>
-</section>
-
-<footer><div class="wrap footer-row"><span>© 2026 Double M. All rights reserved.</span><span>ENGINEERING · CONTRACTING · DESIGN</span></div></footer>
-
-<div class="modal" id="galleryModal" aria-hidden="true">
-  <div class="modal-inner">
-    <div class="modal-top">
-      <div class="modal-title"><div class="eyebrow" id="modalEyebrow">GALLERY</div><h2 id="modalTitle">Gallery</h2><p id="modalDesc"></p></div>
-      <button class="close" id="closeModal" aria-label="Close">×</button>
-    </div>
-    <div class="filterbar" id="filterbar"></div>
-    <div class="modal-body">
-      <div class="stage-wrap">
-        <button class="navbtn prev" id="prevBtn">‹</button>
-        <div class="stage"><img id="stageImg" src="" alt=""></div>
-        <div class="caption" id="caption"></div>
-        <button class="navbtn next" id="nextBtn">›</button>
-      </div>
-      <div class="thumb-panel"><div class="thumb-grid" id="thumbGrid"></div></div>
-    </div>
-  </div>
+  <aside class="tour-room-panel"><h3 data-key="roomSelection">Explore the house</h3><div class="room-grid" id="roomGrid"></div></aside>
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
-<script>
-const galleries={
-  engineering:{title:'Engineering & Coordination',desc:'Technical planning, BIM-style review, drawing coordination and site-engineering support.',items:[
-    {src:'images/engineering-02.jpg',title:'Technical Planning',tag:'Technical'},
-    {src:'images/engineering-03.jpg',title:'Site Coordination',tag:'Site'},
-    {src:'images/engineering-04.jpg',title:'Drawing Review',tag:'Drawings'},
-    {src:'images/engineering-05.png',title:'Design Review Meeting',tag:'Coordination'}
-  ]},
-  contracting:{title:'General Contracting',desc:'Different construction stages, structural progress, supervision and controlled execution.',items:[
-    {src:'images/contracting-02.jpg',title:'Structural Frame',tag:'Structural'},
-    {src:'images/contracting-03.jpg',title:'Site Supervision',tag:'Site'},
-    {src:'images/contracting-04.jpg',title:'Progress Stage',tag:'Progress'},
-    {src:'images/contracting.jpg',title:'Execution Detail',tag:'Execution'},
-    {src:'images/contracting-05.png',title:'Villa Under Construction',tag:'Progress'},
-    {src:'images/contracting-07.png',title:'Coastal Build Progress',tag:'Progress'}
-  ]},
-  interior:{title:'Interior Design',desc:'Different interior styles for living areas, bedrooms, open-plan spaces and bespoke design directions.',items:[
-    {src:'images/interior-02.jpg',title:'Open Living Room',tag:'Living'},
-    {src:'images/interior-03.jpg',title:'Bedroom Suite',tag:'Bedroom'},
-    {src:'images/interior-04.jpg',title:'Warm Dining Space',tag:'Dining'},
-    {src:'images/interior.jpg',title:'Majlis Style Seating',tag:'Majlis'},
-    {src:'images/interior-05.png',title:'Sunset Living Room',tag:'Living'},
-    {src:'images/interior-06.png',title:'Contemporary Interior',tag:'Open Plan'}
-  ]},
-  exterior:{title:'Exterior & Façade Design',desc:'Villa architecture from different angles: facades, entrances, pools and landscape compositions.',items:[
-    {src:'images/exterior-02.jpg',title:'Villa Entrance',tag:'Entrance'},
-    {src:'images/exterior-03.jpg',title:'Twilight Façade',tag:'Facade'},
-    {src:'images/exterior-04.jpg',title:'Landscape Perspective',tag:'Landscape'},
-    {src:'images/exterior-05.jpg',title:'Outdoor Living',tag:'Poolside'},
-    {src:'images/exterior.jpg',title:'Pool & Terrace',tag:'Poolside'}
-  ]},
-  fitout:{title:'Fit-Out & Renovation',desc:'Installation stages, joinery, lighting and final finishing across different spaces.',items:[
-    {src:'images/fitout-02.jpg',title:'Joinery Progress',tag:'Joinery'},
-    {src:'images/fitout-03.jpg',title:'Dining Fit-Out',tag:'Living'},
-    {src:'images/fitout-04.jpg',title:'Bathroom Finishing',tag:'Bathroom'},
-    {src:'images/fitout.jpg',title:'Lobby Styling',tag:'Lobby'},
-    {src:'images/fitout-05.png',title:'Home Finishing in Progress',tag:'Finishing'},
-    {src:'images/fitout-06.png',title:'Completed Luxury Finishing',tag:'Completed'}
-  ]},
-  consultation:{title:'Project Management & Consultation',desc:'Client meetings, design consultations, material review and project planning touchpoints.',items:[
-    {src:'images/consultation-02.jpg',title:'Interior Consultation',tag:'Consultation'},
-    {src:'images/pm-01.jpg',title:'Project Review',tag:'Project Management'},
-    {src:'images/pm-02.jpg',title:'Material Selection Review',tag:'Materials'},
-    {src:'images/pm-03.jpg',title:'Planning Session',tag:'Planning'},
-    {src:'images/consultation-03.png',title:'Luxury Design Consultation',tag:'Consultation'},
-    {src:'images/contact-unique.jpg',title:'Customer Inquiry Support',tag:'Advisory'}
-  ]},
-  projects:{title:'Villa Collections',desc:'Multiple villa visuals across different moods and residential design directions.',items:[
-    {src:'images/project-villa.jpg',title:'Private Villa',tag:'Villas'},
-    {src:'images/project-villa-01.png',title:'Sea View Villa',tag:'Coastal'},
-    {src:'images/project-villa-02.png',title:'Modern Poolside Residence',tag:'Poolside'},
-    {src:'images/project-villa-03.png',title:'Twilight Luxury Villa',tag:'Sunset'},
-    {src:'images/project-villa-04.png',title:'Coastal Bay Residence',tag:'Coastal'}
-  ]},
-  materials:{title:'Materials & Finishes Library',desc:'Different material families with multiple options inside each category.',items:[
-    {src:'images/material-marble-calacatta.jpg',title:'Calacatta Marble',tag:'Marble'},
-    {src:'images/material-marble-statuario.jpg',title:'Statuario Marble',tag:'Marble'},
-    {src:'images/material-marble-arabescato.jpg',title:'Arabescato Marble',tag:'Marble'},
-    {src:'images/material-stone-travertine.jpg',title:'Travertine Stone',tag:'Stone'},
-    {src:'images/material-stone-limestone.jpg',title:'Limestone Finish',tag:'Stone'},
-    {src:'images/material-wood-oak.jpg',title:'Oak Timber',tag:'Wood'},
-    {src:'images/material-wood-walnut.jpg',title:'Walnut Veneer',tag:'Wood'},
-    {src:'images/material-metal-bronze.jpg',title:'Bronze Metal',tag:'Metal'},
-    {src:'images/material-metal-brass.jpg',title:'Brass Finish',tag:'Metal'},
-    {src:'images/material-glass-clear.jpg',title:'Clear Glass Detail',tag:'Glass'},
-    {src:'images/material-lighting-pendants.jpg',title:'Pendant Lighting',tag:'Lighting'},
-    {src:'images/material-lighting-detail.jpg',title:'Architectural Lighting',tag:'Lighting'},
-    {src:'images/material-fabric-linen.jpg',title:'Linen Fabric',tag:'Fabric'},
-    {src:'images/material-joinery.jpg',title:'Bespoke Joinery',tag:'Joinery'},
-    {src:'images/material-landscape-detail.jpg',title:'Landscape Texture',tag:'Landscape'}
-  ]}
-};
-const modal=document.getElementById('galleryModal');
-const filterbar=document.getElementById('filterbar');
-const thumbGrid=document.getElementById('thumbGrid');
-const stageImg=document.getElementById('stageImg');
-const caption=document.getElementById('caption');
-const modalTitle=document.getElementById('modalTitle');
-const modalDesc=document.getElementById('modalDesc');
-let currentGalleryName='',currentFilter='All',currentItems=[],activeIndex=0;
-function categoryList(gal){return ['All',...new Set(gal.items.map(i=>i.tag))]}
-function filteredItems(){const gal=galleries[currentGalleryName];return currentFilter==='All'?gal.items:gal.items.filter(i=>i.tag===currentFilter)}
-function renderStage(){if(!currentItems.length){stageImg.removeAttribute('src');caption.textContent='No images in this filter yet.';return;}const item=currentItems[activeIndex];stageImg.src=item.src;stageImg.alt=item.title;caption.textContent=`${item.title} · ${item.tag} · ${activeIndex+1} / ${currentItems.length}`;[...thumbGrid.children].forEach((el,i)=>el.classList.toggle('active',i===activeIndex))}
-function renderThumbs(){thumbGrid.innerHTML='';currentItems.forEach((item,i)=>{const btn=document.createElement('button');btn.className='thumb';btn.innerHTML=`<img src="${item.src}" alt="${item.title}"><div class="tcopy"><strong>${item.title}</strong><span>${item.tag}</span></div>`;btn.onclick=()=>{activeIndex=i;renderStage()};thumbGrid.appendChild(btn)});renderStage()}
-function applyFilter(filter){currentFilter=filter;currentItems=filteredItems();activeIndex=0;[...filterbar.children].forEach(btn=>btn.classList.toggle('active',btn.dataset.filter===filter));renderThumbs()}
-function renderFilters(){const gal=galleries[currentGalleryName];filterbar.innerHTML='';categoryList(gal).forEach(cat=>{const b=document.createElement('button');b.className='filterchip';b.dataset.filter=cat;b.textContent=cat;b.onclick=()=>applyFilter(cat);filterbar.appendChild(b)})}
-function openGallery(name,initialFilter='All'){const gal=galleries[name];if(!gal)return;currentGalleryName=name;modalTitle.textContent=gal.title;modalDesc.textContent=gal.desc;renderFilters();modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';applyFilter(categoryList(gal).includes(initialFilter)?initialFilter:'All')}
-function closeGallery(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''}
-document.querySelectorAll('[data-gallery]').forEach(el=>el.addEventListener('click',()=>openGallery(el.dataset.gallery,el.dataset.filter||'All')));
-document.getElementById('closeModal').onclick=closeGallery;
-document.getElementById('prevBtn').onclick=()=>{if(!currentItems.length)return;activeIndex=(activeIndex-1+currentItems.length)%currentItems.length;renderStage()};
-document.getElementById('nextBtn').onclick=()=>{if(!currentItems.length)return;activeIndex=(activeIndex+1)%currentItems.length;renderStage()};
-modal.addEventListener('click',e=>{if(e.target===modal)closeGallery()});
-document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;if(e.key==='Escape')closeGallery();if(e.key==='ArrowRight')document.getElementById('nextBtn').click();if(e.key==='ArrowLeft')document.getElementById('prevBtn').click()});
-if(window.pannellum){pannellum.viewer('panoInterior',{type:'equirectangular',panorama:'images/360-interior.jpg',autoLoad:true,showControls:true});pannellum.viewer('panoExterior',{type:'equirectangular',panorama:'images/360-exterior.jpg',autoLoad:true,showControls:true});}
-</script>
+<p class="tour-note" data-key="tourNote">Illustrative design walkthrough with linked concept panoramas, not an actual property scan or continuous floor plan.</p>
+</div></section>
+<section class="section contact" id="contact"><div class="shell contact-grid"><div class="contact-copy"><p class="overline" data-key="contactOver">LET'S BUILD SOMETHING</p><h2 data-key="contactTitle">Your project starts here.</h2><p data-key="contactDesc">Tell us what you have in mind. We’ll discuss your requirements, scope and next steps.</p><div class="contact-details"><div><span data-key="location">Location</span><strong data-key="doha">Doha, Qatar</strong></div><div><span data-key="email">Email</span><a href="mailto:mahfz@hotmail.com">mahfz@hotmail.com</a></div><div><span data-key="phone">Phone / WhatsApp</span><a href="tel:+97477889531" dir="ltr">+974 7788 9531</a></div></div><a class="button outline light" href="https://wa.me/97477889531" target="_blank" rel="noopener" data-key="chat">Chat on WhatsApp ↗</a></div>
+<div class="form-box"><h3 data-key="inquiryTitle">Request a consultation</h3><form id="inquiryForm"><div class="form-grid">
+<label><span data-key="fullName">Full name *</span><input required name="name" autocomplete="name"></label>
+<label><span data-key="number">Phone number *</span><input required name="phone" type="tel" autocomplete="tel"></label>
+<label><span data-key="emailAddr">Email address</span><input name="email" type="email" autocomplete="email"></label>
+<label><span data-key="projectLocation">Project location</span><input name="location" autocomplete="address-level2"></label>
+<label><span data-key="serviceRequired">Service required *</span><select required name="service" id="serviceSelect"></select></label>
+<label><span data-key="projectType">Project type *</span><select required name="type" id="typeSelect"></select></label>
+<label><span data-key="budget">Estimated budget</span><select name="budget" id="budgetSelect"></select></label>
+<label><span data-key="timeline">Preferred timeline</span><select name="timeline" id="timelineSelect"></select></label>
+<label class="wide"><span data-key="brief">Project brief *</span><textarea required name="brief" rows="4"></textarea></label>
+</div><div class="form-actions"><button class="button gold" type="submit" data-key="sendWhatsApp">Continue to WhatsApp ↗</button><button class="button outline" id="emailForm" type="button" data-key="sendEmail">Open email draft</button></div><p class="form-note" data-key="formNote">Your details will be included in a draft message in WhatsApp or your email app. Review and send it there. Nothing is submitted automatically.</p><p class="status" id="formStatus" role="status"></p></form></div></div></section>
+</main>
+<footer><div class="shell footer"><a class="brand footer-brand" href="#home"><img src="favicon.svg" alt="" width="42" height="42"><span><strong>DOUBLE M</strong><small data-key="brandline">ENGINEERING • CONTRACTING • DESIGN</small></span></a><span data-key="footer">© 2026 Double M. All rights reserved.</span><a href="#home" data-key="top">Back to top ↑</a></div></footer>
+<a class="whatsapp" href="https://wa.me/97477889531" target="_blank" rel="noopener" aria-label="Chat with Double M on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a12.6 12.6 0 0 0-10.9 18.8L3.4 28.6l6.8-1.7A12.6 12.6 0 1 0 16 3Zm0 23a10.4 10.4 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.4 10.4 0 1 1 16 26Zm5.7-7.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1l-1 1.2c-.2.3-.4.3-.7.1a8.6 8.6 0 0 1-2.5-1.5 9.7 9.7 0 0 1-1.7-2.2c-.2-.3 0-.5.1-.7l.5-.5.3-.6c.1-.2 0-.4 0-.5l-1-2.3c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.8.4-.3.3-1 1-1 2.6s1 3 1.2 3.2c.1.2 2.1 3.4 5.1 4.7.7.3 1.3.5 1.8.7.7.2 1.4.2 2 .1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.5-.4Z"/></svg></a>
+<dialog id="gallery" aria-labelledby="galleryTitle"><div class="dialog-head"><div><p class="overline" data-key="conceptShort">Design concept</p><h2 id="galleryTitle"></h2><p id="galleryDesc"></p></div><button class="icon-btn close" id="closeGallery" aria-label="Close gallery">×</button></div><div id="galleryFilters" class="gallery-filters"></div><div class="gallery-stage"><img id="galleryImage" alt=""><button id="prev" class="icon-btn prev" aria-label="Previous image">‹</button><button id="next" class="icon-btn next" aria-label="Next image">›</button></div><div class="gallery-bottom"><p id="galleryCaption" aria-live="polite"></p><div class="thumbnails" id="thumbs"></div><a class="button gold" href="#contact" id="galleryContact" data-key="discuss">Discuss your project ↗</a></div></dialog>
+<script defer src="app.js"></script>
 </body>
 </html>

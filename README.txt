@@ -1,35 +1,49 @@
-DOUBLE M — GITHUB READY GALLERY V3
+DOUBLE M — WEBSITE REBUILD
+=========================
+Ready-to-upload static website for GitHub Pages. Extract the ZIP first.
 
-This package is a drop-in replacement for your current GitHub Pages site.
+PREVIEW
+Double-click index.html in the extracted folder. Keep the images, fonts,
+style.css, app.js, favicon.svg and company-profile.pdf beside it.
 
-WHAT'S NEW
-- Multi-image Interior Design gallery
-- Multi-image Exterior Design gallery
-- Engineering / Contracting image gallery
-- Larger Project visual gallery
-- 3 interactive Before / After sliders
-- 12 Materials & Finishes cards
-- Existing interactive Interior + Exterior 360° tour retained
-- Existing EN / Arabic switch retained
-- Existing company profile PDF retained
+DEPLOY (GITHUB DESKTOP)
+1. Make a backup of your existing repository.
+2. In GitHub Desktop, choose the Double M repository and open it in Explorer.
+3. Copy the contents of this extracted folder into the repository base folder.
+   Replace the existing index.html, company-profile.pdf and favicon.svg.
+   Keep your existing Git and deployment settings; do not remove .git.
+4. Commit the changes, then Push origin.
+5. After GitHub Pages finishes deploying, hard-refresh the live page.
 
-IMPORTANT
-The extra architectural images are illustrative concept visuals, not documented completed Double M projects. The website labels this appropriately. Replace them with verified real project photography whenever available.
+FEATURES
+- Responsive homepage and mobile menu
+- English/Arabic switch with RTL layout and bilingual galleries
+- 152 locally hosted, optimised WebP image assets created for this redesign
+- Service galleries, six design collections with 42 references, gallery filters, 80 finish references across 8 categories
+- Draggable before/after concept slider
+- Eight linked house panoramas: arrival, foyer, living room, kitchen and dining, courtyard and pool, bedroom, bathroom, roof terrace. WebGL drag, zoom and room navigation with image fallback.
+- Click-to-call, email and WhatsApp links; form with required-field validation
+- Updated downloadable 5-page company profile with supplied contact details
+- Search metadata, social-sharing metadata and organisation structured data
 
-HOW TO INSTALL
-1. Extract this ZIP.
-2. In GitHub Desktop select your double-m-website repository.
-3. Click Repository > Show in Explorer.
-4. Copy EVERYTHING inside this extracted folder into that repository folder.
-5. Choose Replace when Windows asks about index.html / images.
-6. Do NOT delete your existing .gitattributes file.
-7. In GitHub Desktop, Summary: Double M Gallery V3
-8. Click Commit to main.
-9. Click Push origin.
-10. Wait 30–90 seconds and hard refresh the live site with Ctrl + F5.
+CONTACT
+Email: mahfz@hotmail.com
+Phone/WhatsApp: +974 7788 9531
 
-FILES
-- index.html
-- favicon.svg
-- company-profile.pdf
-- images/ (41 website images)
+INQUIRIES
+The static website prepares a WhatsApp message or email draft. Visitors review
+and send it themselves. No form data is stored by this website. This does not
+simulate a server submission. For direct automatic submissions, connect an
+approved form backend and update the handling function in app.js.
+
+IMPORTANT BEFORE PUBLICATION
+All new website imagery is AI-generated concept material, not documentation
+of completed Double M projects or actual team members. The linked 360-degree scenes
+are illustrative generated panoramas, not measured site scans; visual seams
+or distortions may exist. Replace concepts with verified real project imagery
+and real case studies when available. Confirm the company service claims and
+contact information before publishing.
+
+The site URL is not supplied; add the canonical URL, absolute social preview
+image URL and sitemap after confirming the final GitHub Pages/custom domain.
+No live website was modified during this rebuild.
