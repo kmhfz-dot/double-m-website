@@ -164,7 +164,7 @@ function geometry(level){if(models[level])return models[level];faces=[];if(level
  const data=[];for(let f of faces)for(let i=1;i<f.points.length-1;i++)for(let p of [f.points[0],f.points[i],f.points[i+1]])data.push(...p,...f.rgb);return models[level]={faces:faces.slice(),data:new Float32Array(data)}}
 const levelInfo={
  full:{key:'modelFull',title:pair('Villa & landscape','الفيلا والحديقة'),detail:pair('Warm stone façades, bronze screens, shaded parking, a courtyard pool and landscaped grounds.','واجهات حجرية وشاشات برونزية ومواقف مظللة ومسبح وحدائق.'),rooms:[0,1,2,7],target:2.95,span:36.5},
- ground:{key:'modelGround',title:pair('Welcome & gathering','الاستقبال والتجمع'),detail:pair('An entry foyer connects formal seating, family living, kitchen and dining. The garden and pool extend the living spaces outdoors.','بهو يربط المجلس والمعيشة والمطبخ والطعام مع الحديقة والمسبح.'),rooms:[3,4,5,6,7],target:.8,span:36.5},
+ ground:{key:'modelGround',title:pair('Welcome & gathering','الاستقبال والتجمع'),detail:pair('An entry foyer connects formal seating, family living, kitchen and dining. The garden and pool extend the living spaces outdoors.','بهو يربط المجلس والمعيشة والمطبخ والطعام مع الحديقة والمسبح.'),rooms:[3,4,5,6,7],target:.8,span:39.0},
  upper:{key:'modelUpper',title:pair('Private spaces','المساحات الخاصة'),detail:pair('Two conceptual bedrooms, ensuite spaces and a central family landing are revealed in a furnished cutaway.','غرف نوم وحمامات خاصة وبهو عائلي في نموذج مؤثث.'),rooms:[8,9],target:.6,span:20.6},
  roof:{key:'modelRoof',title:pair('Open-air living','المعيشة في الهواء الطلق'),detail:pair('A shaded pergola and lounge with planted edges create an outdoor place to unwind.','جلسات وتراس مظلل ونباتات توفر مكاناً للاسترخاء.'),rooms:[10],target:.8,span:20.6}
 };
@@ -182,13 +182,39 @@ function initRenderer(){
  if(renderer==='none'){el('modelFallback').hidden=false;return false}
  canvas.dataset.renderer=renderer;modelReady=true;loadModel();return true
 }
-function dimensions(){const box=modelStage.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,2);let w=Math.max(1,Math.round(box.width*ratio)),h=Math.max(1,Math.round(box.height*ratio));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}return [w,h]}
+/* CPU z-buffer fallback: render the same 3D triangles with per-pixel depth,
+   so glass, pool water and cutaway furniture remain correctly occluded. */
+let rasterImage=null,rasterDepth=null,rasterWidth=0,rasterHeight=0;
+function raster(data,w,h,scale,c,s,cp,sp,target){
+ if(w!==rasterWidth||h!==rasterHeight){rasterWidth=w;rasterHeight=h;rasterImage=ctx.createImageData(w,h);rasterDepth=new Float32Array(w*h)}
+ const pixels=rasterImage.data,depth=rasterDepth;pixels.fill(0);depth.fill(-Infinity);
+ const originX=w/2,originY=h/2;const p=new Float32Array(9);
+ for(let i=0;i<data.length;i+=18){
+  for(let k=0;k<3;k++){const j=i+k*6,x=data[j],y=data[j+1]-target,z=data[j+2],xr=c*x-s*z,zr=s*x+c*z;p[k*3]=originX+xr*scale;p[k*3+1]=originY-(cp*y-sp*zr)*scale;p[k*3+2]=sp*y+cp*zr}
+  const ax=p[0],ay=p[1],az=p[2],bx=p[3],by=p[4],bz=p[5],cx=p[6],cy=p[7],cz=p[8];
+  const left=Math.max(0,Math.ceil(Math.min(ax,bx,cx)-.5)),right=Math.min(w-1,Math.floor(Math.max(ax,bx,cx)-.5)),top=Math.max(0,Math.ceil(Math.min(ay,by,cy)-.5)),bottom=Math.min(h-1,Math.floor(Math.max(ay,by,cy)-.5));
+  if(left>right||top>bottom)continue;
+  const d=(by-cy)*(ax-cx)+(cx-bx)*(ay-cy);if(Math.abs(d)<1e-7)continue;
+  const wu=(by-cy)/d,wv=(cy-ay)/d,du=(cx-bx)/d,dv=(ax-cx)/d;
+  const rr=Math.round(data[i+3]*255),gg=Math.round(data[i+4]*255),bb=Math.round(data[i+5]*255);
+  for(let yy=top;yy<=bottom;yy++){
+   let u=(wu*(left+.5-cx)+du*(yy+.5-cy)),v=(wv*(left+.5-cx)+dv*(yy+.5-cy));let pos=yy*w+left;
+   for(let xx=left;xx<=right;xx++,pos++,u+=wu,v+=wv){
+    if(u<-.0001||v<-.0001||u+v>1.0001)continue;
+    const z=cz+u*(az-cz)+v*(bz-cz);if(z<depth[pos])continue;
+    depth[pos]=z;const offset=pos*4;pixels[offset]=rr;pixels[offset+1]=gg;pixels[offset+2]=bb;pixels[offset+3]=255;
+   }
+  }
+ }
+ ctx.putImageData(rasterImage,0,0)
+}
+function dimensions(){const box=modelStage.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,renderer==='canvas'?Math.min(1.6,1200/Math.max(1,box.width),900/Math.max(1,box.height)):2);let w=Math.max(1,Math.round(box.width*ratio)),h=Math.max(1,Math.round(box.height*ratio));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}return [w,h]}
 function loadModel(){const g=geometry(level);if(gl&&renderer==='webgl'){gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,g.data,gl.STATIC_DRAW)}requestDraw()}
 function requestDraw(){cancelAnimationFrame(modelRaf);modelRaf=requestAnimationFrame(draw)}
 function draw(){
  if(!modelReady)return;const [w,h]=dimensions(),m=levelInfo[level],g=geometry(level);const base=Math.min(w/m.span,h/(m.span*.76))*zoom,sx=2*base/w,sy=2*base/h;const cy=Math.cos(yaw),sn=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
  if(renderer==='webgl'){gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(loc.yaw,yaw);gl.uniform1f(loc.pitch,pitch);gl.uniform1f(loc.y0,m.target);gl.uniform2f(loc.scale,sx,sy);gl.drawArrays(gl.TRIANGLES,0,g.data.length/6)}
- else if(ctx){ctx.clearRect(0,0,w,h);const project=p=>{const x=cy*p[0]-sn*p[2],z=sn*p[0]+cy*p[2],y=p[1]-m.target;return [w/2+x*base,h/2-(cp*y-sp*z)*base,sp*y+cp*z]};const sorted=g.faces.map(f=>{let p=f.points.map(project);return {p,depth:p.reduce((a,q)=>a+q[2],0)/p.length,rgb:f.rgb}}).sort((a,b)=>a.depth-b.depth);for(let f of sorted){ctx.beginPath();ctx.moveTo(f.p[0][0],f.p[0][1]);for(let p of f.p.slice(1))ctx.lineTo(p[0],p[1]);ctx.closePath();ctx.fillStyle='rgb('+f.rgb.map(x=>Math.round(x*255)).join(',')+')';ctx.fill()}}
+ else if(ctx){raster(g.data,w,h,base,cy,sn,cp,sp,m.target)}
  canvas.dataset.level=level;canvas.dataset.camera=cam;canvas.dataset.yaw=yaw.toFixed(3);canvas.dataset.pitch=pitch.toFixed(3);canvas.dataset.zoom=zoom.toFixed(2);
 }
 function cameraButtons(){[...el('modelCameras').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.camera===cam)))}
