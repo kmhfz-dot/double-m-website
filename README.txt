@@ -4,7 +4,7 @@ Ready-to-upload static website for GitHub Pages. Extract the ZIP first.
 
 PREVIEW
 Double-click index.html in the extracted folder. Keep the images, fonts,
-style.css, app.js, favicon.svg and company-profile.pdf beside it.
+style.css, app.js, studio.css, studio.js, favicon.svg and company-profile.pdf beside it.
 
 DEPLOY (GITHUB DESKTOP)
 1. Make a backup of your existing repository.
@@ -18,10 +18,12 @@ DEPLOY (GITHUB DESKTOP)
 FEATURES
 - Responsive homepage and mobile menu
 - English/Arabic switch with RTL layout and bilingual galleries
-- 156 locally hosted, optimised WebP image assets created for this redesign
+- 167 locally hosted, optimised WebP image assets created for this redesign
 - Service galleries, six design collections with 42 references, gallery filters, 80 finish references across 8 categories
 - Draggable before/after concept slider
 - Eleven linked house panoramas: front, side and rear villa exterior views, arrival, foyer, living room, kitchen and dining, courtyard and pool, bedroom, bathroom, roof terrace. WebGL or Canvas 2D drag, zoom and room navigation with image fallback.
+- Interactive conceptual floor navigation (exterior, ground and upper levels), day/night panoramas for three full villa exterior viewpoints, and eight coordinated interior finish combinations.
+- Browser-local design board for gallery images, materials and custom room looks; WhatsApp and copyable summary links, no automatic messages.
 - Click-to-call, email and WhatsApp links; form with required-field validation
 - Updated downloadable 5-page company profile with supplied contact details
 - Search metadata, social-sharing metadata and organisation structured data

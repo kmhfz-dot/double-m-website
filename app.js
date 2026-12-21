@@ -87,6 +87,7 @@ function drawGallery(){
  $('galleryImage').src=item.src;$('galleryImage').alt=t(item.name);$('galleryCaption').textContent=t(item.name)+'  ·  '+(state.active+1)+' / '+list.length;
  $('prev').hidden=list.length<2;$('next').hidden=list.length<2;
  $('galleryFilters').innerHTML=state.filterable?Object.entries(filters).map(([key,val])=>`<button data-filter="${key}" aria-pressed="${state.filter===key}">${escape(t(val))}</button>`).join(''):'';
+ if(typeof updateGallerySave==='function')updateGallerySave();
  $('thumbs').innerHTML=list.map((i,index)=>`<button data-index="${index}" aria-pressed="${state.active===index}"><img alt="" loading="lazy" src="${i.src}"><span>${escape(t(i.name))}</span></button>`).join('');
 }
 function move(delta){const list=currentItems();state.active=(state.active+delta+list.length)%list.length;drawGallery();if(state.project)$('thumbs').children[state.active]?.scrollIntoView?.({block:'nearest',inline:'nearest'});}
@@ -109,9 +110,9 @@ renderLanguage();
 
 // Multi-scene house walkthrough. Linked rooms are illustrative concepts.
 const tourScenes=[
- {key:'tour-full-exterior',preview:'tour-villa-cover',name:L('Full villa exterior','الواجهة الخارجية الكاملة'),type:L('Front view','الواجهة الأمامية'),wide:true,scale:1.03,yaw:.35,links:[1,2,3]},
- {key:'tour-side-exterior',name:L('Villa side view','الواجهة الجانبية للفيلا'),type:L('Left side','الجانب الأيسر'),wide:true,scale:1.18,yaw:-.16,links:[0,2,3,7]},
- {key:'tour-rear-exterior',name:L('Villa rear view','الواجهة الخلفية للفيلا'),type:L('Garden side','جانب الحديقة'),wide:true,scale:1.08,links:[0,1,7]},
+ {key:'tour-full-exterior',night:'tour-full-night',preview:'tour-villa-cover',name:L('Full villa exterior','الواجهة الخارجية الكاملة'),type:L('Front view','الواجهة الأمامية'),wide:true,scale:1.03,yaw:.35,links:[1,2,3]},
+ {key:'tour-side-exterior',night:'tour-side-night',name:L('Villa side view','الواجهة الجانبية للفيلا'),type:L('Left side','الجانب الأيسر'),wide:true,scale:1.18,yaw:-.16,links:[0,2,3,7]},
+ {key:'tour-rear-exterior',night:'tour-rear-night',name:L('Villa rear view','الواجهة الخلفية للفيلا'),type:L('Garden side','جانب الحديقة'),wide:true,scale:1.08,links:[0,1,7]},
  {key:'tour-entrance-outside',name:L('Front entrance','المدخل الخارجي'),type:L('Exterior','خارجي'),links:[0,1,4,7]},
  {key:'tour-foyer',name:L('Entrance foyer','بهو المدخل'),type:L('Ground floor','الطابق الأرضي'),links:[3,5,8]},
  {key:'interior360',name:L('Living room','غرفة المعيشة'),type:L('Ground floor','الطابق الأرضي'),links:[4,6,7]},
@@ -121,7 +122,9 @@ const tourScenes=[
  {key:'tour-bathroom',name:L('Ensuite bathroom','الحمام الخاص'),type:L('Upper floor','الطابق العلوي'),links:[8]},
  {key:'tour-terrace',name:L('Roof terrace','تراس السطح'),type:L('Exterior / upper floor','خارجي / الطابق العلوي'),links:[8,4]}
 ];
-let activeRoom=0,viewer=null,tourStarted=false,sceneRequest=0;
+let activeRoom=0,viewer=null,tourStarted=false,sceneRequest=0,tourMode='day';
+const nightAvailable=scene=>Boolean(scene.night);
+const tourAsset=(scene,preview=false)=>assetUrl(tourMode==='night'&&nightAvailable(scene)?scene.night:(preview?(scene.preview||scene.key):scene.key));
 const panorama=$('housePanorama'),tourPreview=$('tourPreview'),tourStart=$('tourStart'),tourStatus=$('tourStatus');
 function showTourStatus(text){tourStatus.textContent=text;tourStatus.hidden=!text;}
 function renderTour(){
@@ -134,11 +137,12 @@ function renderTour(){
  $('tourFullscreen').setAttribute('aria-label',lang==='ar'?'ملء الشاشة':'Fullscreen tour');
  tourPreview.alt=t(scene.name)+' · '+tr('conceptShort');
  if(viewer)viewer.setLanguage();
+ if(typeof renderTourExtras==='function')renderTourExtras();
 }
 function selectRoom(index,start=true){
  if(!tourScenes[index])return;
- activeRoom=index;const scene=tourScenes[index],src=assetUrl(scene.key);
- tourPreview.src=assetUrl(scene.preview||scene.key);tourPreview.hidden=false;renderTour();
+ activeRoom=index;const scene=tourScenes[index],src=tourAsset(scene);
+ tourPreview.src=tourAsset(scene,true);tourPreview.hidden=false;renderTour();
  if(!start&&!tourStarted)return;
  if(!tourStarted)launchTour();
  else if(viewer){const request=++sceneRequest;showTourStatus(tr('loadingRoom'));viewer.load(src,scene).then(success=>{if(request!==sceneRequest)return;tourPreview.hidden=success;showTourStatus(success?'':tr('panoFallback'));})}
@@ -150,7 +154,7 @@ function launchTour(){
  try {viewer=createPanorama(panorama)}catch(err){viewer=null;console.warn('Panorama unavailable:',err)}
  if(!viewer){showTourStatus(tr('panoFallback'));return}
  $('tourFullscreen').hidden=!panorama.requestFullscreen;
- const request=++sceneRequest;viewer.load(assetUrl(tourScenes[activeRoom].key),tourScenes[activeRoom]).then(success=>{if(request!==sceneRequest)return;tourPreview.hidden=success;showTourStatus(success?'':tr('panoFallback'))});
+ const request=++sceneRequest;viewer.load(tourAsset(tourScenes[activeRoom]),tourScenes[activeRoom]).then(success=>{if(request!==sceneRequest)return;tourPreview.hidden=success;showTourStatus(success?'':tr('panoFallback'))});
 }
 tourStart.onclick=launchTour;$('roomGrid').onclick=e=>{const b=e.target.closest('[data-room]');if(b){selectRoom(Number(b.dataset.room));if(e.detail===0)$('roomGrid').querySelector('[data-room="'+activeRoom+'"]')?.focus()}};
 $('sceneExits').onclick=e=>{const b=e.target.closest('[data-room]');if(b)selectRoom(Number(b.dataset.room))};$('fullscreenExits').onclick=e=>{const b=e.target.closest('[data-room]');if(b)selectRoom(Number(b.dataset.room))};
@@ -228,6 +232,6 @@ function createPanorama(el){
  canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
  canvas.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-'].includes(e.key)){e.preventDefault();if(e.key==='ArrowLeft')turn(-.2,0);if(e.key==='ArrowRight')turn(.2,0);if(e.key==='ArrowUp')turn(0,.2);if(e.key==='ArrowDown')turn(0,-.2);if(e.key==='+')zoom(-.12);if(e.key==='-')zoom(.12)}});
  new ResizeObserver(draw).observe(canvas);
- function load(src,scene={}){const req=++token;canvas.hidden=true;controls.hidden=true;return new Promise(resolve=>{const image=new Image();image.onload=()=>{if(req!==token){resolve(false);return}try{renderer.load(image);defaultScale=scene.scale??.75;defaultYaw=scene.yaw??0;wide=!!scene.wide;loaded=true;canvas.hidden=false;controls.hidden=false;reset();resolve(true)}catch{resolve(false)}};image.onerror=()=>resolve(false);image.src=src})}
+ function load(src,scene={},preserve=false){const req=++token;canvas.hidden=true;controls.hidden=true;return new Promise(resolve=>{const image=new Image();image.onload=()=>{if(req!==token){resolve(false);return}try{renderer.load(image);defaultScale=scene.scale??.75;defaultYaw=scene.yaw??0;wide=!!scene.wide;loaded=true;canvas.hidden=false;controls.hidden=false;if(preserve)draw();else reset();resolve(true)}catch{resolve(false)}};image.onerror=()=>resolve(false);image.src=src})}
  return {load,setLanguage};
 }
