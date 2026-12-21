@@ -157,9 +157,8 @@ $('tourFullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFull
 $('language').addEventListener('click',()=>renderTour());
 renderTour();
 
-// Local WebGL panorama viewer. Reuses one texture and canvas across rooms.
-function createPanorama(el){
- const canvas=document.createElement('canvas');canvas.tabIndex=0;canvas.hidden=true;
+// Local panorama viewer: GPU where available, Canvas 2D projection otherwise.
+function createWebGLRenderer(canvas){
  const gl=canvas.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:false});
  if(!gl)return null;
  function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
@@ -169,8 +168,49 @@ function createPanorama(el){
  const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('Panorama shader failed');gl.useProgram(program);
  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const pos=gl.getAttribLocation(program,'pos');gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
  const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
- let yaw=0,pitch=0,scale=.75,drag=null,loaded=false,token=0;const uniforms=Object.fromEntries(['yaw','pitch','scale','aspect'].map(k=>[k,gl.getUniformLocation(program,k)]));
- function draw(){if(!loaded||canvas.hidden)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;let d=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}gl.viewport(0,0,canvas.width,canvas.height);for(const [k,val] of Object.entries({yaw,pitch,scale,aspect:w/h}))gl.uniform1f(uniforms[k],val);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+ const uniforms=Object.fromEntries(['yaw','pitch','scale','aspect'].map(k=>[k,gl.getUniformLocation(program,k)]));
+ return {
+  load(image){gl.bindTexture(gl.TEXTURE_2D,texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image)},
+  draw(yaw,pitch,scale,w,h){const d=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}gl.viewport(0,0,canvas.width,canvas.height);for(const [k,val] of Object.entries({yaw,pitch,scale,aspect:w/h}))gl.uniform1f(uniforms[k],val);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+ };
+}
+// Software perspective projection; limited render resolution keeps drag responsive
+// on devices without WebGL. Samples the same equirectangular images as the GPU.
+function createCanvasRenderer(canvas){
+ const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)return null;
+ let source=null,tw=0,th=0,frame=null;
+ return {
+  load(image){
+   const temp=document.createElement('canvas');tw=Math.min(image.naturalWidth,2048);th=Math.round(image.naturalHeight*tw/image.naturalWidth);temp.width=tw;temp.height=th;
+   const reader=temp.getContext('2d',{willReadFrequently:true});reader.drawImage(image,0,0,tw,th);source=reader.getImageData(0,0,tw,th).data;
+  },
+  draw(yaw,pitch,scale,w,h){
+   if(!source)return;
+   const ratio=Math.min(1,640/w,Math.sqrt(180000/(w*h))),cw=Math.max(1,Math.round(w*ratio)),ch=Math.max(1,Math.round(h*ratio));
+   if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;frame=null}
+   if(!frame)frame=ctx.createImageData(cw,ch);
+   const data=frame.data,cp=Math.cos(pitch),sp=Math.sin(pitch),cy=Math.cos(yaw),sy=Math.sin(yaw),aspect=w/h,tau=2*Math.PI;
+   for(let j=0,k=0;j<ch;j++){
+    const yy=(1-2*(j+.5)/ch)*scale,ry=yy*cp+sp,rz=cp-yy*sp;
+    for(let i=0;i<cw;i++,k+=4){
+     const xx=(2*(i+.5)/cw-1)*aspect*scale,rx=xx*cy+rz*sy,zz=rz*cy-xx*sy;
+     const u=(Math.atan2(rx,zz)/tau+.5),v=.5-Math.asin(Math.max(-1,Math.min(1,ry/Math.sqrt(xx*xx+yy*yy+1))))/Math.PI;
+     const px=Math.floor(u*tw)%tw,py=Math.max(0,Math.min(th-1,Math.floor(v*th))),src=(py*tw+px)*4;
+     data[k]=source[src];data[k+1]=source[src+1];data[k+2]=source[src+2];data[k+3]=255;
+    }
+   }
+   ctx.putImageData(frame,0,0);
+  }
+ };
+}
+function createPanorama(el){
+ let canvas=document.createElement('canvas'),renderer=null;
+ try{renderer=createWebGLRenderer(canvas)}catch(err){console.warn('Using Canvas panorama renderer:',err)}
+ if(!renderer){canvas=document.createElement('canvas');renderer=createCanvasRenderer(canvas)}
+ if(!renderer)return null;
+ canvas.tabIndex=0;canvas.hidden=true;
+ let yaw=0,pitch=0,scale=.75,drag=null,loaded=false,token=0,scheduled=false;
+ function draw(){if(!loaded||canvas.hidden||scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;if(!loaded||canvas.hidden)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(w&&h)renderer.draw(yaw,pitch,scale,w,h)})}
  function turn(x,y){yaw+=x;pitch=Math.max(-1.35,Math.min(1.35,pitch+y));draw()}
  function zoom(change){scale=Math.max(.32,Math.min(1.2,scale+change));draw()}
  function reset(){yaw=0;pitch=0;scale=.75;draw()}
@@ -185,6 +225,6 @@ function createPanorama(el){
  canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
  canvas.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-'].includes(e.key)){e.preventDefault();if(e.key==='ArrowLeft')turn(-.2,0);if(e.key==='ArrowRight')turn(.2,0);if(e.key==='ArrowUp')turn(0,.2);if(e.key==='ArrowDown')turn(0,-.2);if(e.key==='+')zoom(-.12);if(e.key==='-')zoom(.12)}});
  new ResizeObserver(draw).observe(canvas);
- function load(src){const req=++token;canvas.hidden=true;controls.hidden=true;return new Promise(resolve=>{const image=new Image();image.onload=()=>{if(req!==token){resolve(false);return}try{gl.bindTexture(gl.TEXTURE_2D,texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);loaded=true;canvas.hidden=false;controls.hidden=false;reset();resolve(true)}catch{resolve(false)}};image.onerror=()=>resolve(false);image.src=src})}
+ function load(src){const req=++token;canvas.hidden=true;controls.hidden=true;return new Promise(resolve=>{const image=new Image();image.onload=()=>{if(req!==token){resolve(false);return}try{renderer.load(image);loaded=true;canvas.hidden=false;controls.hidden=false;reset();resolve(true)}catch{resolve(false)}};image.onerror=()=>resolve(false);image.src=src})}
  return {load,setLanguage};
 }
