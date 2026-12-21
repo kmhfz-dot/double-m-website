@@ -18,10 +18,10 @@ DEPLOY (GITHUB DESKTOP)
 FEATURES
 - Responsive homepage and mobile menu
 - English/Arabic switch with RTL layout and bilingual galleries
-- 152 locally hosted, optimised WebP image assets created for this redesign
+- 156 locally hosted, optimised WebP image assets created for this redesign
 - Service galleries, six design collections with 42 references, gallery filters, 80 finish references across 8 categories
 - Draggable before/after concept slider
-- Eight linked house panoramas: arrival, foyer, living room, kitchen and dining, courtyard and pool, bedroom, bathroom, roof terrace. WebGL drag, zoom and room navigation with image fallback.
+- Eleven linked house panoramas: front, side and rear villa exterior views, arrival, foyer, living room, kitchen and dining, courtyard and pool, bedroom, bathroom, roof terrace. WebGL or Canvas 2D drag, zoom and room navigation with image fallback.
 - Click-to-call, email and WhatsApp links; form with required-field validation
 - Updated downloadable 5-page company profile with supplied contact details
 - Search metadata, social-sharing metadata and organisation structured data

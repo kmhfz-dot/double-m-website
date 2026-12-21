@@ -9,7 +9,7 @@ projectsOver:L('DESIGN INSPIRATION','إلهام التصميم'),projectsTitle:L
 processOver:L('OUR APPROACH','منهجيتنا'),processTitle:L('From idea to handover.','من الفكرة إلى التسليم.'),processDesc:L('A clear process helps align expectations, design decisions and execution.','منهجية واضحة توحّد التوقعات وقرارات التصميم والتنفيذ.'),
 materialsOver:L('MATERIALS & FINISHES','المواد والتشطيبات'),materialsTitle:L('Considered in every detail.','عناية بكل تفصيل.'),materialsDesc:L('Browse 80 visual finish references across eight categories. Select a category to compare 10 options. Final selections depend on sample approval and availability.','تصفح 80 نموذجاً بصرياً للتشطيبات ضمن ثماني فئات. اختر فئة لمقارنة 10 خيارات. يعتمد الاختيار النهائي على اعتماد العينات وتوافرها.'),
 transformOver:L('TRANSFORMATION','التحوّل'),transformTitle:L('Imagine the potential.','تخيّل الإمكانات.'),transformDesc:L('Explore an illustrative renovation concept. Drag the control to compare the unfinished room and the envisioned finish.','استكشف تصوراً توضيحياً للتجديد. حرّك المؤشر للمقارنة بين الغرفة قبل التشطيب وبعده.'),transformNote:L('Illustrative comparison, not a documented project.','مقارنة توضيحية، وليست مشروعاً موثقاً.'),before:L('Before','قبل'),after:L('After','بعد'),
-tourOver:L('VIRTUAL HOUSE TOUR','جولة افتراضية للمنزل'),tourTitle:L('Discover the whole home.','اكتشف المنزل بأكمله.'),tourDesc:L('Explore eight linked interior and exterior spaces. Choose a room, look around in 360°, and continue to a connected space.','استكشف ثماني مساحات داخلية وخارجية مترابطة. اختر غرفة واستكشفها بزاوية 360° ثم انتقل إلى مساحة متصلة.'),launch:L('Start house tour ↗','ابدأ جولة المنزل ↗'),roomSelection:L('Explore the house','استكشف المنزل'),connectedRooms:L('Continue to','انتقل إلى'),tourNote:L('Illustrative design walkthrough with linked concept panoramas, not an actual property scan or continuous floor plan.','جولة تصميم توضيحية بصور بانورامية مترابطة، وليست مسحاً لعقار فعلي أو مخططاً متصلاً.'),loadingRoom:L('Loading space…','جارٍ تحميل المساحة…'),interiorTour:L('Interior concept','تصور داخلي'),exteriorTour:L('Exterior concept','تصور خارجي'),
+tourOver:L('VIRTUAL HOUSE TOUR','جولة افتراضية للمنزل'),tourTitle:L('Discover the whole home.','اكتشف المنزل بأكمله.'),tourDesc:L('See the villa from the front, side and rear, then explore eleven linked interior and exterior spaces in 360°.','شاهد الفيلا من الأمام والجانب والخلف، ثم استكشف إحدى عشرة مساحة داخلية وخارجية مترابطة بزاوية 360°.'),launch:L('Start house tour ↗','ابدأ جولة المنزل ↗'),roomSelection:L('Explore the house','استكشف المنزل'),connectedRooms:L('Continue to','انتقل إلى'),tourNote:L('Illustrative design walkthrough with linked concept panoramas, not an actual property scan or continuous floor plan.','جولة تصميم توضيحية بصور بانورامية مترابطة، وليست مسحاً لعقار فعلي أو مخططاً متصلاً.'),loadingRoom:L('Loading space…','جارٍ تحميل المساحة…'),interiorTour:L('Interior concept','تصور داخلي'),exteriorTour:L('Exterior concept','تصور خارجي'),
 contactOver:L("LET'S BUILD SOMETHING",'لنبنِ معاً'),contactTitle:L('Your project starts here.','مشروعك يبدأ هنا.'),contactDesc:L('Tell us what you have in mind. We’ll discuss your requirements, scope and next steps.','أخبرنا بما تطمح إليه، لنناقش متطلباتك ونطاق المشروع والخطوات التالية.'),location:L('Location','الموقع'),doha:L('Doha, Qatar','الدوحة، قطر'),email:L('Email','البريد الإلكتروني'),phone:L('Phone / WhatsApp','الهاتف / واتساب'),chat:L('Chat on WhatsApp ↗','تواصل عبر واتساب ↗'),
 inquiryTitle:L('Request a consultation','اطلب استشارة'),fullName:L('Full name *','الاسم الكامل *'),number:L('Phone number *','رقم الهاتف *'),emailAddr:L('Email address','البريد الإلكتروني'),projectLocation:L('Project location','موقع المشروع'),serviceRequired:L('Service required *','الخدمة المطلوبة *'),projectType:L('Project type *','نوع المشروع *'),budget:L('Estimated budget','الميزانية التقريبية'),timeline:L('Preferred timeline','المدة المطلوبة'),brief:L('Project brief *','نبذة عن المشروع *'),sendWhatsApp:L('Continue to WhatsApp ↗','المتابعة إلى واتساب ↗'),sendEmail:L('Open email draft','فتح رسالة بريد إلكتروني'),formNote:L('Your details will be included in a draft message in WhatsApp or your email app. Review and send it there. Nothing is submitted automatically.','ستُدرج تفاصيلك في مسودة رسالة على واتساب أو تطبيق البريد الإلكتروني. راجعها وأرسلها من هناك. لا يتم إرسال أي شيء تلقائياً.'),footer:L('© 2026 Double M. All rights reserved.','© 2026 دبل إم. جميع الحقوق محفوظة.'),top:L('Back to top ↑','العودة إلى الأعلى ↑'),discuss:L('Discuss your project ↗','ناقش مشروعك ↗'),choose:L('Select an option','اختر خياراً'),optional:L('Not specified','غير محدد'),formOpened:L('Review and send your prepared message in the selected app.','راجع الرسالة المعدّة وأرسلها من التطبيق الذي اخترته.'),panoFallback:L('Interactive view unavailable. Showing the panorama preview.','العرض التفاعلي غير متاح. يتم عرض الصورة البانورامية.')
 };
@@ -109,14 +109,17 @@ renderLanguage();
 
 // Multi-scene house walkthrough. Linked rooms are illustrative concepts.
 const tourScenes=[
- {key:'tour-entrance-outside',name:L('Front entrance','المدخل الخارجي'),type:L('Exterior','خارجي'),links:[1,4]},
- {key:'tour-foyer',name:L('Entrance foyer','بهو المدخل'),type:L('Ground floor','الطابق الأرضي'),links:[0,2,5]},
- {key:'interior360',name:L('Living room','غرفة المعيشة'),type:L('Ground floor','الطابق الأرضي'),links:[1,3,4]},
- {key:'tour-kitchen',name:L('Kitchen & dining','المطبخ والطعام'),type:L('Ground floor','الطابق الأرضي'),links:[2,4]},
- {key:'exterior360',name:L('Courtyard & pool','الفناء والمسبح'),type:L('Exterior','خارجي'),links:[0,2,3]},
- {key:'tour-bedroom',name:L('Primary bedroom','غرفة النوم الرئيسية'),type:L('Upper floor','الطابق العلوي'),links:[1,6,7]},
- {key:'tour-bathroom',name:L('Ensuite bathroom','الحمام الخاص'),type:L('Upper floor','الطابق العلوي'),links:[5]},
- {key:'tour-terrace',name:L('Roof terrace','تراس السطح'),type:L('Exterior / upper floor','خارجي / الطابق العلوي'),links:[5,1]}
+ {key:'tour-full-exterior',preview:'tour-villa-cover',name:L('Full villa exterior','الواجهة الخارجية الكاملة'),type:L('Front view','الواجهة الأمامية'),wide:true,scale:1.03,yaw:.35,links:[1,2,3]},
+ {key:'tour-side-exterior',name:L('Villa side view','الواجهة الجانبية للفيلا'),type:L('Left side','الجانب الأيسر'),wide:true,scale:1.18,yaw:-.16,links:[0,2,3,7]},
+ {key:'tour-rear-exterior',name:L('Villa rear view','الواجهة الخلفية للفيلا'),type:L('Garden side','جانب الحديقة'),wide:true,scale:1.08,links:[0,1,7]},
+ {key:'tour-entrance-outside',name:L('Front entrance','المدخل الخارجي'),type:L('Exterior','خارجي'),links:[0,1,4,7]},
+ {key:'tour-foyer',name:L('Entrance foyer','بهو المدخل'),type:L('Ground floor','الطابق الأرضي'),links:[3,5,8]},
+ {key:'interior360',name:L('Living room','غرفة المعيشة'),type:L('Ground floor','الطابق الأرضي'),links:[4,6,7]},
+ {key:'tour-kitchen',name:L('Kitchen & dining','المطبخ والطعام'),type:L('Ground floor','الطابق الأرضي'),links:[5,7]},
+ {key:'exterior360',name:L('Courtyard & pool','الفناء والمسبح'),type:L('Exterior','خارجي'),links:[2,3,5,6]},
+ {key:'tour-bedroom',name:L('Primary bedroom','غرفة النوم الرئيسية'),type:L('Upper floor','الطابق العلوي'),links:[4,9,10]},
+ {key:'tour-bathroom',name:L('Ensuite bathroom','الحمام الخاص'),type:L('Upper floor','الطابق العلوي'),links:[8]},
+ {key:'tour-terrace',name:L('Roof terrace','تراس السطح'),type:L('Exterior / upper floor','خارجي / الطابق العلوي'),links:[8,4]}
 ];
 let activeRoom=0,viewer=null,tourStarted=false,sceneRequest=0;
 const panorama=$('housePanorama'),tourPreview=$('tourPreview'),tourStart=$('tourStart'),tourStatus=$('tourStatus');
@@ -124,7 +127,7 @@ function showTourStatus(text){tourStatus.textContent=text;tourStatus.hidden=!tex
 function renderTour(){
  const scene=tourScenes[activeRoom];
  $('roomTitle').textContent=t(scene.name);$('roomCount').textContent=(activeRoom+1)+' / '+tourScenes.length+' · '+t(scene.type);
- $('roomGrid').innerHTML=tourScenes.map((room,i)=>`<button type="button" data-room="${i}" aria-pressed="${i===activeRoom}" class="room-option"><img src="${assetUrl(room.key)}" alt="" loading="lazy" decoding="async"><span>${escape(t(room.name))}<small>${escape(t(room.type))}</small></span></button>`).join('');
+ $('roomGrid').innerHTML=tourScenes.map((room,i)=>`<button type="button" data-room="${i}" aria-pressed="${i===activeRoom}" class="room-option"><img src="${assetUrl(room.preview||room.key)}" alt="" loading="lazy" decoding="async"><span>${escape(t(room.name))}<small>${escape(t(room.type))}</small></span></button>`).join('');
  const linksHtml=scene.links.map(i=>`<button type="button" data-room="${i}">${escape(t(tourScenes[i].name))} ↗</button>`).join('');$('sceneExits').innerHTML=linksHtml;$('fullscreenExits').innerHTML=linksHtml;
  $('tourPrev').setAttribute('aria-label',lang==='ar'?'المساحة السابقة':'Previous space');
  $('tourNext').setAttribute('aria-label',lang==='ar'?'المساحة التالية':'Next space');
@@ -135,10 +138,10 @@ function renderTour(){
 function selectRoom(index,start=true){
  if(!tourScenes[index])return;
  activeRoom=index;const scene=tourScenes[index],src=assetUrl(scene.key);
- tourPreview.src=src;tourPreview.hidden=false;renderTour();
+ tourPreview.src=assetUrl(scene.preview||scene.key);tourPreview.hidden=false;renderTour();
  if(!start&&!tourStarted)return;
  if(!tourStarted)launchTour();
- else if(viewer){const request=++sceneRequest;showTourStatus(tr('loadingRoom'));viewer.load(src).then(success=>{if(request!==sceneRequest)return;tourPreview.hidden=success;showTourStatus(success?'':tr('panoFallback'));})}
+ else if(viewer){const request=++sceneRequest;showTourStatus(tr('loadingRoom'));viewer.load(src,scene).then(success=>{if(request!==sceneRequest)return;tourPreview.hidden=success;showTourStatus(success?'':tr('panoFallback'));})}
  else showTourStatus(tr('panoFallback'));
 }
 function launchTour(){
@@ -147,7 +150,7 @@ function launchTour(){
  try {viewer=createPanorama(panorama)}catch(err){viewer=null;console.warn('Panorama unavailable:',err)}
  if(!viewer){showTourStatus(tr('panoFallback'));return}
  $('tourFullscreen').hidden=!panorama.requestFullscreen;
- const request=++sceneRequest;viewer.load(assetUrl(tourScenes[activeRoom].key)).then(success=>{if(request!==sceneRequest)return;tourPreview.hidden=success;showTourStatus(success?'':tr('panoFallback'))});
+ const request=++sceneRequest;viewer.load(assetUrl(tourScenes[activeRoom].key),tourScenes[activeRoom]).then(success=>{if(request!==sceneRequest)return;tourPreview.hidden=success;showTourStatus(success?'':tr('panoFallback'))});
 }
 tourStart.onclick=launchTour;$('roomGrid').onclick=e=>{const b=e.target.closest('[data-room]');if(b){selectRoom(Number(b.dataset.room));if(e.detail===0)$('roomGrid').querySelector('[data-room="'+activeRoom+'"]')?.focus()}};
 $('sceneExits').onclick=e=>{const b=e.target.closest('[data-room]');if(b)selectRoom(Number(b.dataset.room))};$('fullscreenExits').onclick=e=>{const b=e.target.closest('[data-room]');if(b)selectRoom(Number(b.dataset.room))};
@@ -163,15 +166,15 @@ function createWebGLRenderer(canvas){
  if(!gl)return null;
  function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
  const vertex='attribute vec2 pos; varying vec2 xy; void main(){xy=pos;gl_Position=vec4(pos,0.0,1.0);}';
- const fragment=`precision highp float; varying vec2 xy; uniform sampler2D tex; uniform float yaw,pitch,scale,aspect;
- void main(){vec3 d=normalize(vec3(xy.x*aspect*scale,xy.y*scale,1.0));float cp=cos(pitch),sp=sin(pitch);d=vec3(d.x,d.y*cp+d.z*sp,d.z*cp-d.y*sp);float cy=cos(yaw),sy=sin(yaw);d=vec3(d.x*cy+d.z*sy,d.y,d.z*cy-d.x*sy);vec2 uv=vec2(fract(atan(d.x,d.z)/6.2831853+0.5),0.5-asin(clamp(d.y,-1.0,1.0))/3.14159265);gl_FragColor=texture2D(tex,uv);}`;
+ const fragment=`precision highp float; varying vec2 xy; uniform sampler2D tex; uniform float yaw,pitch,scale,aspect,wide;
+ void main(){float angle=xy.x*scale*1.66;vec3 d=wide>0.5?normalize(vec3(sin(angle),xy.y*scale,cos(angle))):normalize(vec3(xy.x*aspect*scale,xy.y*scale,1.0));float cp=cos(pitch),sp=sin(pitch);d=vec3(d.x,d.y*cp+d.z*sp,d.z*cp-d.y*sp);float cy=cos(yaw),sy=sin(yaw);d=vec3(d.x*cy+d.z*sy,d.y,d.z*cy-d.x*sy);vec2 uv=vec2(fract(atan(d.x,d.z)/6.2831853+0.5),0.5-asin(clamp(d.y,-1.0,1.0))/3.14159265);gl_FragColor=texture2D(tex,uv);}`;
  const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('Panorama shader failed');gl.useProgram(program);
  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const pos=gl.getAttribLocation(program,'pos');gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
  const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
- const uniforms=Object.fromEntries(['yaw','pitch','scale','aspect'].map(k=>[k,gl.getUniformLocation(program,k)]));
+ const uniforms=Object.fromEntries(['yaw','pitch','scale','aspect','wide'].map(k=>[k,gl.getUniformLocation(program,k)]));
  return {
   load(image){gl.bindTexture(gl.TEXTURE_2D,texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image)},
-  draw(yaw,pitch,scale,w,h){const d=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}gl.viewport(0,0,canvas.width,canvas.height);for(const [k,val] of Object.entries({yaw,pitch,scale,aspect:w/h}))gl.uniform1f(uniforms[k],val);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+  draw(yaw,pitch,scale,w,h,wide){const d=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}gl.viewport(0,0,canvas.width,canvas.height);for(const [k,val] of Object.entries({yaw,pitch,scale,aspect:w/h,wide:wide?1:0}))gl.uniform1f(uniforms[k],val);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
  };
 }
 // Software perspective projection; limited render resolution keeps drag responsive
@@ -184,17 +187,17 @@ function createCanvasRenderer(canvas){
    const temp=document.createElement('canvas');tw=Math.min(image.naturalWidth,2048);th=Math.round(image.naturalHeight*tw/image.naturalWidth);temp.width=tw;temp.height=th;
    const reader=temp.getContext('2d',{willReadFrequently:true});reader.drawImage(image,0,0,tw,th);source=reader.getImageData(0,0,tw,th).data;
   },
-  draw(yaw,pitch,scale,w,h){
+  draw(yaw,pitch,scale,w,h,wide){
    if(!source)return;
    const ratio=Math.min(1,640/w,Math.sqrt(180000/(w*h))),cw=Math.max(1,Math.round(w*ratio)),ch=Math.max(1,Math.round(h*ratio));
    if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;frame=null}
    if(!frame)frame=ctx.createImageData(cw,ch);
    const data=frame.data,cp=Math.cos(pitch),sp=Math.sin(pitch),cy=Math.cos(yaw),sy=Math.sin(yaw),aspect=w/h,tau=2*Math.PI;
    for(let j=0,k=0;j<ch;j++){
-    const yy=(1-2*(j+.5)/ch)*scale,ry=yy*cp+sp,rz=cp-yy*sp;
+    const yy=(1-2*(j+.5)/ch)*scale;
     for(let i=0;i<cw;i++,k+=4){
-     const xx=(2*(i+.5)/cw-1)*aspect*scale,rx=xx*cy+rz*sy,zz=rz*cy-xx*sy;
-     const u=(Math.atan2(rx,zz)/tau+.5),v=.5-Math.asin(Math.max(-1,Math.min(1,ry/Math.sqrt(xx*xx+yy*yy+1))))/Math.PI;
+     const nx=2*(i+.5)/cw-1,angle=nx*scale*1.66,xx=wide?Math.sin(angle):nx*aspect*scale,z=wide?Math.cos(angle):1,ry=yy*cp+z*sp,rz=z*cp-yy*sp,rx=xx*cy+rz*sy,zz=rz*cy-xx*sy;
+     const u=(Math.atan2(rx,zz)/tau+.5),v=.5-Math.asin(Math.max(-1,Math.min(1,ry/Math.sqrt(xx*xx+yy*yy+z*z))))/Math.PI;
      const px=Math.floor(u*tw)%tw,py=Math.max(0,Math.min(th-1,Math.floor(v*th))),src=(py*tw+px)*4;
      data[k]=source[src];data[k+1]=source[src+1];data[k+2]=source[src+2];data[k+3]=255;
     }
@@ -209,11 +212,11 @@ function createPanorama(el){
  if(!renderer){canvas=document.createElement('canvas');renderer=createCanvasRenderer(canvas)}
  if(!renderer)return null;
  canvas.tabIndex=0;canvas.hidden=true;
- let yaw=0,pitch=0,scale=.75,drag=null,loaded=false,token=0,scheduled=false;
- function draw(){if(!loaded||canvas.hidden||scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;if(!loaded||canvas.hidden)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(w&&h)renderer.draw(yaw,pitch,scale,w,h)})}
+ let yaw=0,pitch=0,scale=.75,defaultScale=.75,defaultYaw=0,wide=false,drag=null,loaded=false,token=0,scheduled=false;
+ function draw(){if(!loaded||canvas.hidden||scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;if(!loaded||canvas.hidden)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(w&&h)renderer.draw(yaw,pitch,scale,w,h,wide)})}
  function turn(x,y){yaw+=x;pitch=Math.max(-1.35,Math.min(1.35,pitch+y));draw()}
  function zoom(change){scale=Math.max(.32,Math.min(1.2,scale+change));draw()}
- function reset(){yaw=0;pitch=0;scale=.75;draw()}
+ function reset(){yaw=defaultYaw;pitch=0;scale=defaultScale;draw()}
  el.append(canvas);
  const controls=document.createElement('div');controls.className='panorama-controls';controls.hidden=true;
  const actions=[['←',L('Look left','انظر يساراً'),()=>turn(-.25,0)],['→',L('Look right','انظر يميناً'),()=>turn(.25,0)],['↑',L('Look up','انظر للأعلى'),()=>turn(0,.2)],['↓',L('Look down','انظر للأسفل'),()=>turn(0,-.2)],['+',L('Zoom in','تكبير'),()=>zoom(-.12)],['−',L('Zoom out','تصغير'),()=>zoom(.12)],['⟳',L('Reset view','إعادة العرض'),reset]];
@@ -225,6 +228,6 @@ function createPanorama(el){
  canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
  canvas.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-'].includes(e.key)){e.preventDefault();if(e.key==='ArrowLeft')turn(-.2,0);if(e.key==='ArrowRight')turn(.2,0);if(e.key==='ArrowUp')turn(0,.2);if(e.key==='ArrowDown')turn(0,-.2);if(e.key==='+')zoom(-.12);if(e.key==='-')zoom(.12)}});
  new ResizeObserver(draw).observe(canvas);
- function load(src){const req=++token;canvas.hidden=true;controls.hidden=true;return new Promise(resolve=>{const image=new Image();image.onload=()=>{if(req!==token){resolve(false);return}try{renderer.load(image);loaded=true;canvas.hidden=false;controls.hidden=false;reset();resolve(true)}catch{resolve(false)}};image.onerror=()=>resolve(false);image.src=src})}
+ function load(src,scene={}){const req=++token;canvas.hidden=true;controls.hidden=true;return new Promise(resolve=>{const image=new Image();image.onload=()=>{if(req!==token){resolve(false);return}try{renderer.load(image);defaultScale=scene.scale??.75;defaultYaw=scene.yaw??0;wide=!!scene.wide;loaded=true;canvas.hidden=false;controls.hidden=false;reset();resolve(true)}catch{resolve(false)}};image.onerror=()=>resolve(false);image.src=src})}
  return {load,setLanguage};
 }

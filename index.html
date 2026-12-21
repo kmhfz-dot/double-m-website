@@ -44,17 +44,17 @@
 <section class="section materials-section" id="materials"><div class="shell"><div class="section-heading"><div><p class="overline" data-key="materialsOver">MATERIALS & FINISHES</p><h2 data-key="materialsTitle">Considered in every detail.</h2></div><p data-key="materialsDesc">Browse 80 visual finish references across eight categories. Select a category to compare 10 options. Final selections depend on sample approval and availability.</p></div><div class="materials-grid" id="materialsGrid"></div></div></section>
 <section class="section compare-section" id="before-after"><div class="shell compare-layout"><div><p class="overline" data-key="transformOver">TRANSFORMATION</p><h2 data-key="transformTitle">Imagine the potential.</h2><p data-key="transformDesc">Explore an illustrative renovation concept. Drag the control to compare the unfinished room and the envisioned finish.</p><p class="note" data-key="transformNote">Illustrative comparison, not a documented project.</p></div><div class="comparison"><img src="images/after.webp" alt="Concept of a finished room" loading="lazy" width="800" height="900"><div class="before-layer" id="beforeLayer"><img src="images/before.webp" alt="Concept of room before renovation" loading="lazy" width="800" height="900"></div><div class="compare-line" id="compareLine"><span>↔</span></div><span class="compare-label before-label" data-key="before">Before</span><span class="compare-label after-label" data-key="after">After</span><input type="range" id="comparison" min="0" max="100" value="50" aria-label="Before and after comparison"></div></div></section>
 <section class="section tour-section" id="tour"><div class="shell">
-<div class="section-heading"><div><p class="overline" data-key="tourOver">VIRTUAL HOUSE TOUR</p><h2 data-key="tourTitle">Discover the whole home.</h2></div><p data-key="tourDesc">Explore eight linked interior and exterior spaces. Choose a room, look around in 360°, and continue to a connected space.</p></div>
+<div class="section-heading"><div><p class="overline" data-key="tourOver">VIRTUAL HOUSE TOUR</p><h2 data-key="tourTitle">Discover the whole home.</h2></div><p data-key="tourDesc">See the villa from the front, side and rear, then explore eleven linked interior and exterior spaces in 360°.</p></div>
 <div class="house-tour">
   <div class="house-view">
     <div class="panorama house-panorama" id="housePanorama">
-      <img id="tourPreview" src="images/tour-entrance-outside.webp" alt="Front entrance design concept" loading="lazy">
+      <img id="tourPreview" src="images/tour-villa-cover.webp" alt="Full villa exterior design concept" loading="lazy">
       <button class="tour-start" id="tourStart" data-key="launch">Start house tour ↗</button>
       <div id="tourStatus" class="tour-status" role="status" hidden></div>
       <button type="button" class="tour-fullscreen" id="tourFullscreen" aria-label="Fullscreen tour" title="Fullscreen tour" hidden>⛶</button><div class="fullscreen-exits" id="fullscreenExits" aria-label="Connected spaces"></div>
     </div>
     <div class="scene-bar">
-      <div><h3 id="roomTitle">Front entrance</h3><p id="roomCount" aria-live="polite">1 / 8</p></div>
+      <div><h3 id="roomTitle">Full villa exterior</h3><p id="roomCount" aria-live="polite">1 / 11</p></div>
       <div class="scene-arrows"><button id="tourPrev" type="button" aria-label="Previous space">←</button><button id="tourNext" type="button" aria-label="Next space">→</button></div>
     </div>
     <div class="scene-exits"><span data-key="connectedRooms">Continue to</span><div id="sceneExits"></div></div>
@@ -79,6 +79,6 @@
 <footer><div class="shell footer"><a class="brand footer-brand" href="#home"><img src="favicon.svg" alt="" width="42" height="42"><span><strong>DOUBLE M</strong><small data-key="brandline">ENGINEERING • CONTRACTING • DESIGN</small></span></a><span data-key="footer">© 2026 Double M. All rights reserved.</span><a href="#home" data-key="top">Back to top ↑</a></div></footer>
 <a class="whatsapp" href="https://wa.me/97477889531" target="_blank" rel="noopener" aria-label="Chat with Double M on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a12.6 12.6 0 0 0-10.9 18.8L3.4 28.6l6.8-1.7A12.6 12.6 0 1 0 16 3Zm0 23a10.4 10.4 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.4 10.4 0 1 1 16 26Zm5.7-7.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1l-1 1.2c-.2.3-.4.3-.7.1a8.6 8.6 0 0 1-2.5-1.5 9.7 9.7 0 0 1-1.7-2.2c-.2-.3 0-.5.1-.7l.5-.5.3-.6c.1-.2 0-.4 0-.5l-1-2.3c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.8.4-.3.3-1 1-1 2.6s1 3 1.2 3.2c.1.2 2.1 3.4 5.1 4.7.7.3 1.3.5 1.8.7.7.2 1.4.2 2 .1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.5-.4Z"/></svg></a>
 <dialog id="gallery" aria-labelledby="galleryTitle"><div class="dialog-head"><div><p class="overline" data-key="conceptShort">Design concept</p><h2 id="galleryTitle"></h2><p id="galleryDesc"></p></div><button class="icon-btn close" id="closeGallery" aria-label="Close gallery">×</button></div><div id="galleryFilters" class="gallery-filters"></div><div class="gallery-stage"><img id="galleryImage" alt=""><button id="prev" class="icon-btn prev" aria-label="Previous image">‹</button><button id="next" class="icon-btn next" aria-label="Next image">›</button></div><div class="gallery-bottom"><p id="galleryCaption" aria-live="polite"></p><div class="thumbnails" id="thumbs"></div><a class="button gold" href="#contact" id="galleryContact" data-key="discuss">Discuss your project ↗</a></div></dialog>
-<script defer src="app.js?v=20261221-2"></script>
+<script defer src="app.js?v=20261221-3"></script>
 </body>
 </html>
