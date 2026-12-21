@@ -4,7 +4,7 @@ Ready-to-upload static website for GitHub Pages. Extract the ZIP first.
 
 PREVIEW
 Double-click index.html in the extracted folder. Keep the images, fonts,
-style.css, app.js, studio.css, studio.js, favicon.svg and company-profile.pdf beside it.
+style.css, app.js, studio.css, studio.js, experience.css, experience.js, favicon.svg and company-profile.pdf beside it.
 
 DEPLOY (GITHUB DESKTOP)
 1. Make a backup of your existing repository.
@@ -23,6 +23,8 @@ FEATURES
 - Draggable before/after concept slider
 - Eleven linked house panoramas: front, side and rear villa exterior views, arrival, foyer, living room, kitchen and dining, courtyard and pool, bedroom, bathroom, roof terrace. WebGL or Canvas 2D drag, zoom and room navigation with image fallback.
 - Interactive conceptual floor navigation (exterior, ground and upper levels), day/night panoramas for three full villa exterior viewpoints, and eight coordinated interior finish combinations.
+- Cinematic villa showcase with six illustrated views, fullscreen mode, manual navigation and optional autoplay.
+- Original interactive conceptual 3D villa geometry: orbit, zoom, front/rear/top views, exterior, furnished cutaway ground and upper floors, roof terrace, linked 360-degree scenes. WebGL renderer with a Canvas 2D fallback. Not measured architectural plans.
 - Browser-local design board for gallery images, materials and custom room looks; WhatsApp and copyable summary links, no automatic messages.
 - Click-to-call, email and WhatsApp links; form with required-field validation
 - Updated downloadable 5-page company profile with supplied contact details

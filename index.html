@@ -13,6 +13,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="studio.css?v=20261221-4">
+<link rel="stylesheet" href="experience.css?v=20261221-5">
 <link rel="preload" as="image" href="images/hero.webp" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Double M","email":"mahfz@hotmail.com","telephone":"+97477889531","areaServed":{"@type":"Country","name":"Qatar"},"description":"Engineering, contracting, interior and exterior design."}</script>
 </head>
@@ -22,7 +23,7 @@
   <div class="shell nav">
     <a class="brand" href="#home" aria-label="Double M home"><img src="favicon.svg" alt="" width="48" height="48"><span><strong>DOUBLE M</strong><small data-key="brandline">ENGINEERING • CONTRACTING • DESIGN</small></span></a>
     <button class="menu" id="menuButton" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span><span class="sr" data-key="menu">Menu</span></button>
-    <nav class="links" id="navLinks" aria-label="Main navigation"><a href="#about" data-key="navAbout">About</a><a href="#services" data-key="navServices">Services</a><a href="#projects" data-key="navProjects">Projects</a><a href="#materials" data-key="navMaterials">Materials</a><a href="#tour" data-key="navTour">360° Tour</a><a href="#studio" data-key="navStudio">Design Studio</a><a href="#contact" data-key="navContact">Contact</a></nav>
+    <nav class="links" id="navLinks" aria-label="Main navigation"><a href="#about" data-key="navAbout">About</a><a href="#services" data-key="navServices">Services</a><a href="#projects" data-key="navProjects">Projects</a><a href="#materials" data-key="navMaterials">Materials</a><a href="#tour" data-key="navTour">360° Tour</a><a href="#showcase" data-key="navExperience">Villa experience</a><a href="#studio" data-key="navStudio">Design Studio</a><a href="#contact" data-key="navContact">Contact</a></nav>
     <div class="nav-actions"><button class="lang" id="language" aria-label="Switch to Arabic">العربية</button><a class="nav-cta" href="#contact" data-key="quote">Get a quote</a></div>
   </div>
 </header>
@@ -65,6 +66,41 @@
 </div>
 <p class="tour-note" data-key="tourNote">Illustrative design walkthrough with linked concept panoramas, not an actual property scan or continuous floor plan.</p>
 </div></section>
+<section id="showcase" class="section showcase-section"><div class="shell">
+  <div class="section-heading"><div><p class="overline" data-key="showOver">THE VILLA EXPERIENCE</p><h2 data-key="showTitle">A home, in every light.</h2></div><p data-key="showDesc">Discover the villa through a cinematic sequence of architectural views, interiors and evening atmosphere. Take your time or play the visual story.</p></div>
+  <div class="cinema" id="cinema" role="region" aria-label="Cinematic villa showcase">
+    <div class="cinema-stage" id="cinemaStage">
+      <img class="cinema-image is-current" id="cinemaImageA" src="images/tour-villa-cover.webp" alt="Villa arrival" loading="lazy" decoding="async">
+      <img class="cinema-image" id="cinemaImageB" alt="" aria-hidden="true">
+      <div class="cinema-shade"></div>
+      <div class="cinema-top"><span class="cinema-chapter" data-key="villaConcept">Villa design concept</span><button class="cinema-full" id="cinemaFull" type="button" aria-label="Fullscreen showcase" title="Fullscreen showcase">⛶</button></div>
+      <div class="cinema-copy"><p id="cinemaKicker">ARRIVAL</p><h3 id="cinemaTitle">A grand first impression.</h3><p id="cinemaCaption">Warm stone, bronze detailing and an inviting entrance.</p><a class="button cinema-tour" href="#tour" id="cinemaTour" data-key="viewInTour">Explore in 360° ↗</a></div>
+      <div class="cinema-runtime" aria-hidden="true"><span id="cinemaProgress"></span></div>
+    </div>
+    <div class="cinema-controls">
+      <button type="button" class="cinema-arrow" id="cinemaPrev" aria-label="Previous view">←</button><div class="cinema-thumbs" id="cinemaThumbs" role="group" aria-label="Choose cinematic view"></div><button type="button" class="cinema-arrow" id="cinemaNext" aria-label="Next view">→</button><button type="button" id="cinemaPlay" class="cinema-play" aria-pressed="false"><span data-key="playShow">▶ Play</span></button>
+    </div>
+    <p id="cinemaStatus" class="sr" aria-live="polite"></p>
+  </div>
+  <div class="cinema-foot"><p data-key="showNote">A sequence of illustrative villa design views, not a film of a completed property.</p><a href="#villa-model" class="text-link" data-key="openModel">Explore the 3D villa ↓</a></div>
+</div></section>
+<section id="villa-model" class="section villa-model-section"><div class="shell">
+  <div class="section-heading"><div><p class="overline" data-key="modelOver">INTERACTIVE VILLA MODEL</p><h2 data-key="modelTitle">See the whole picture.</h2></div><p data-key="modelDesc">Orbit the house, look down from above and lift away the roof to explore the furnished floors. Designed to help you imagine how the spaces connect.</p></div>
+  <div class="model-layout">
+    <div class="model-main"><div class="model-stage" id="modelStage">
+      <canvas id="villaCanvas" role="img" tabindex="0" aria-label="Interactive villa model. Drag to rotate, scroll to zoom, or use arrow keys."></canvas>
+      <div class="model-badge" id="modelBadge" data-key="modelFull">Full villa</div><div class="model-tools" role="group" aria-label="Model camera controls"><button type="button" id="modelZoomIn" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="modelZoomOut" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="modelReset" aria-label="Reset camera" title="Reset camera">↺</button></div>
+      <div class="model-hint" data-key="modelHint">Drag to orbit · scroll or pinch to zoom</div>
+      <p id="modelFallback" class="model-fallback" hidden data-key="modelFallback">This device cannot display the interactive model. You can still explore the villa in 360°.</p>
+    </div><div class="model-camera-bar"><div class="model-camera" id="modelCameras" role="group" aria-label="Camera angle"><button type="button" data-camera="orbit" aria-pressed="true" data-key="modelOrbit">Perspective</button><button type="button" data-camera="front" aria-pressed="false" data-key="modelFront">Front</button><button type="button" data-camera="rear" aria-pressed="false" data-key="modelRear">Rear</button><button type="button" data-camera="top" aria-pressed="false" data-key="modelTop">Top</button></div><a href="#tour" class="model-tour-link" data-key="viewInTour">Explore in 360° ↗</a></div></div>
+    <aside class="model-panel"><h3 data-key="modelChoose">Choose a view</h3><div class="model-levels" id="modelLevels" role="group" aria-label="Choose model level">
+      <button type="button" data-level="full" aria-pressed="true"><span class="model-layer-icon" aria-hidden="true">▱</span><span><strong data-key="modelFull">Full villa</strong><small data-key="modelFullDetail">Exterior, pool & garden</small></span><span class="model-level-arrow" aria-hidden="true">↗</span></button>
+      <button type="button" data-level="ground" aria-pressed="false"><span class="model-layer-icon" aria-hidden="true">▥</span><span><strong data-key="modelGround">Ground floor</strong><small data-key="modelGroundDetail">Living, foyer & kitchen</small></span><span class="model-level-arrow" aria-hidden="true">↗</span></button>
+      <button type="button" data-level="upper" aria-pressed="false"><span class="model-layer-icon" aria-hidden="true">▥</span><span><strong data-key="modelUpper">Upper floor</strong><small data-key="modelUpperDetail">Bedrooms & bathrooms</small></span><span class="model-level-arrow" aria-hidden="true">↗</span></button>
+      <button type="button" data-level="roof" aria-pressed="false"><span class="model-layer-icon" aria-hidden="true">▱</span><span><strong data-key="modelRoof">Roof terrace</strong><small data-key="modelRoofDetail">Outdoor seating</small></span><span class="model-level-arrow" aria-hidden="true">↗</span></button>
+    </div><div class="model-detail"><h4 id="modelDetailTitle">Villa & landscape</h4><p id="modelDetail">Warm stone façades, bronze screens, shaded parking, a courtyard pool and landscaped grounds.</p><div id="modelRoomLinks" class="model-room-links"></div></div></aside>
+  </div><p class="model-note" data-key="modelDisclaimer">Conceptual 3D representation inspired by the virtual villa. The geometry, room arrangement and proportions are illustrative, not a measured architectural or construction model.</p>
+</div></section>
 <section class="section studio-section" id="studio"><div class="shell">
   <div class="section-heading"><div><p class="overline" data-key="studioOver">INTERACTIVE DESIGN STUDIO</p><h2 data-key="studioTitle">Make it your own.</h2></div><p data-key="studioDesc">Explore different flooring, wall tones and furniture styles in one living room. See the combinations update instantly, then save your favourite look to your personal board.</p></div>
   <div class="studio-layout">
@@ -97,5 +133,6 @@
 <dialog id="gallery" aria-labelledby="galleryTitle"><div class="dialog-head"><div><p class="overline" data-key="conceptShort">Design concept</p><h2 id="galleryTitle"></h2><p id="galleryDesc"></p></div><button class="icon-btn close" id="closeGallery" aria-label="Close gallery">×</button></div><div id="galleryFilters" class="gallery-filters"></div><div class="gallery-stage"><img id="galleryImage" alt=""><button id="prev" class="icon-btn prev" aria-label="Previous image">‹</button><button id="next" class="icon-btn next" aria-label="Next image">›</button></div><div class="gallery-bottom"><div class="gallery-caption-row"><p id="galleryCaption" aria-live="polite"></p><button id="gallerySave" type="button" class="gallery-save" aria-pressed="false" hidden><span aria-hidden="true">♡</span> <span data-key="saveBoard">Save to board</span></button></div><div class="thumbnails" id="thumbs"></div><div class="gallery-actions"><a class="button gold" href="#contact" id="galleryContact" data-key="discuss">Discuss your project ↗</a><a id="galleryBoardLink" href="#board" class="button outline" data-key="viewBoard">View my design board ↗</a></div></div></dialog>
 <script defer src="app.js?v=20261221-4"></script>
 <script defer src="studio.js?v=20261221-4"></script>
+<script defer src="experience.js?v=20261221-5"></script>
 </body>
 </html>
