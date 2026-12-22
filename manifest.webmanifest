@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "Double M | Engineering & Design",
+  "short_name": "Double M",
+  "description": "Explore architectural concepts, a 360° villa tour, materials and a personalised design studio in Qatar.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#171917",
+  "theme_color": "#171917",
+  "categories": ["lifestyle", "business", "design"],
+  "icons": [
+    { "src": "app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "app-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Explore the villa", "short_name": "360° Tour", "url": "./#tour" },
+    { "name": "Design Studio", "short_name": "Design Studio", "url": "./#studio" },
+    { "name": "Start your project", "short_name": "Project Brief", "url": "./#brief" }
+  ]
+}
