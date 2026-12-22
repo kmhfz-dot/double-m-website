@@ -1,5 +1,5 @@
 /* Double M: cache only public, same-site GET assets. Never cache enquiries or external links. */
-const VERSION = '20261222-10';
+const VERSION = '20261222-11';
 const PREFIX = 'double-m-pwa-';
 const CORE = PREFIX + 'core-' + VERSION;
 const MEDIA = PREFIX + 'media-' + VERSION;
@@ -12,6 +12,7 @@ const CORE_ASSETS = [
   'app.js?v=20261221-4', 'studio.js?v=20261221-4',
   'experience.js?v=20261221-8', 'planner.js?v=20261221-9',
   'install-app.css?v=20261222-10', 'install-app.js?v=20261222-10',
+  'villa-tools.css?v=20261222-11', 'villa-tools.js?v=20261222-11',
   'manifest.webmanifest', 'favicon.svg', 'app-icon-192.png',
   'app-icon-512.png', 'app-icon-maskable-512.png', 'apple-touch-icon.png',
   'fonts/DMSans_400Regular.ttf', 'fonts/DMSans_700Bold.ttf',

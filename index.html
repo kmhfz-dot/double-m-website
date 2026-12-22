@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="experience.css?v=20261221-8">
 <link rel="stylesheet" href="planner.css?v=20261221-9">
 <link rel="stylesheet" href="install-app.css?v=20261222-10">
+<link rel="stylesheet" href="villa-tools.css?v=20261222-11">
 <link rel="preload" as="image" href="images/hero.webp" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Double M","email":"mahfz@hotmail.com","telephone":"+97477889531","areaServed":{"@type":"Country","name":"Qatar"},"description":"Engineering, contracting, interior and exterior design."}</script>
 </head>
@@ -94,8 +95,13 @@
   <div class="cinema-foot"><p data-key="showNote">A sequence of illustrative villa design views, not a film of a completed property.</p><a href="#villa-model" class="text-link" data-key="openModel">Explore the 3D villa ↓</a></div>
 </div></section>
 <section id="villa-model" class="section villa-model-section"><div class="shell">
-  <div class="section-heading"><div><p class="overline" data-key="modelOver">INTERACTIVE VILLA MODEL</p><h2 data-key="modelTitle">Design the villa your way.</h2></div><p data-key="modelDesc">Explore the floors, customise the exterior and see your design in a different light. Every change is rendered directly on the interactive model.</p></div>
-  <div class="model-workbench" id="modelWorkbench">
+  <div class="section-heading"><div><p class="overline" data-key="modelOver">INTERACTIVE VILLA MODEL</p><h2 data-key="modelTitle">Design the villa your way.</h2></div><p data-vt="modelDesc">Explore the 3D villa, customise its exterior, sketch your own floor plan and discover personalised design directions — all in one workspace.</p></div>
+<div class="villa-tool-tabs" id="villaToolTabs" role="tablist" aria-label="Villa design tools">
+  <button id="villaTabModel" type="button" role="tab" aria-selected="true" aria-controls="modelWorkbench" data-vtool="model"><span data-vt="model">3D Villa</span></button>
+  <button id="villaTabPlan" type="button" role="tab" aria-selected="false" aria-controls="villaPlanPanel" tabindex="-1" data-vtool="plan"><span data-vt="plan">Floor plan</span></button>
+  <button id="villaTabAssistant" type="button" role="tab" aria-selected="false" aria-controls="villaAssistantPanel" tabindex="-1" data-vtool="assistant"><span data-vt="assistant">Design assistant</span></button>
+</div>
+  <div class="model-workbench" id="modelWorkbench" role="tabpanel" aria-labelledby="villaTabModel">
     <div class="model-topbar"><div class="model-levels" id="modelLevels" role="group" aria-label="Choose model level">
       <button type="button" data-level="full" aria-pressed="true"><span data-key="modelFull">Full villa</span></button>
       <button type="button" data-level="ground" aria-pressed="false"><span data-key="modelGround">Ground floor</span></button>
@@ -116,6 +122,55 @@
       <div id="modelReference" class="model-reference"><a id="modelReferenceLink" href="#showcase"><img id="modelReferenceImage" src="images/tour-villa-cover.webp" alt="Original villa design reference" loading="lazy" decoding="async" width="1536" height="1024"><span data-key="modelReference">Original villa reference ↗</span></a></div></aside>
     </div>
   </div><p class="model-note" data-key="modelDisclaimer">Conceptual visualisation inspired by the villa imagery. Finishes and proportions are illustrative, not measured construction plans.</p>
+<div class="villa-tools-panel" id="villaPlanPanel" role="tabpanel" aria-labelledby="villaTabPlan" hidden>
+  <div class="vt-plan-top"><div class="vt-floor-tabs" id="vtFloors" role="group" aria-label="Choose floor"><button type="button" data-floor="ground" aria-pressed="true" data-vt="ground">Ground floor</button><button type="button" data-floor="upper" aria-pressed="false" data-vt="upper">Upper floor</button><button type="button" data-floor="roof" aria-pressed="false" data-vt="roof">Roof terrace</button></div><div class="vt-top-actions"><button type="button" id="vtUndo" disabled data-vt="undo">Undo</button><button type="button" id="vtDownload" data-vt="download">Save plan ↓</button></div></div>
+  <div class="vt-plan-grid">
+    <div class="vt-drawing">
+      <div class="vt-drawing-head"><div><h3 id="vtFloorTitle">Ground floor</h3><p id="vtPlanStats" aria-live="polite"></p></div><span class="vt-scale" data-vt="grid">0.5 m grid</span></div>
+      <div class="vt-canvas-shell"><canvas id="vtCanvas" tabindex="0" aria-label="Editable conceptual floor plan. Select and drag a room or use arrow keys to move it."></canvas></div>
+      <div class="vt-drawing-foot"><div class="vt-mode" role="group" aria-label="Editing mode"><button type="button" id="vtRoomMode" aria-pressed="true" data-vt="moveRooms">Move rooms</button><button type="button" id="vtFurnitureMode" aria-pressed="false" data-vt="moveFurniture">Place furniture</button></div><p id="vtHint">Drag a room to move it, or pull its corner to resize.</p></div>
+      <p class="vt-status" id="vtStatus" role="status"></p>
+    </div>
+    <aside class="vt-editor">
+      <h3 data-vt="layout">Layout</h3>
+      <label><span data-vt="template">Starting concept</span><select id="vtTemplate"><option value="villa" data-vt="templateVilla">Reference villa</option><option value="family" data-vt="templateFamily">Family residence</option><option value="open" data-vt="templateOpen">Open-plan home</option></select></label>
+      <button class="vt-outline" type="button" id="vtApplyTemplate" data-vt="applyTemplate">Apply layout</button>
+      <div class="vt-input-pair"><label><span data-vt="workspaceWidth">Plan width (m)</span><input type="number" id="vtWidth" min="8" max="30" step=".5"></label><label><span data-vt="workspaceDepth">Plan depth (m)</span><input type="number" id="vtDepth" min="8" max="30" step=".5"></label></div>
+      <button class="vt-outline" type="button" id="vtApplySize" data-vt="applySize">Apply dimensions</button>
+      <div class="vt-rule"></div>
+      <h3 data-vt="selectedRoom">Selected room</h3>
+      <label><span data-vt="room">Room</span><select id="vtSelected"></select></label>
+      <label><span data-vt="roomType">Room type</span><select id="vtType"></select></label>
+      <label><span data-vt="roomName">Custom name (optional)</span><input type="text" id="vtName" maxlength="24" autocomplete="off"></label>
+      <div class="vt-input-pair"><label><span data-vt="width">Width (m)</span><input type="number" id="vtRoomW" min="1.5" max="30" step=".5"></label><label><span data-vt="depth">Depth (m)</span><input type="number" id="vtRoomH" min="1.5" max="30" step=".5"></label></div>
+      <div class="vt-input-pair"><label><span data-vt="xPos">Left (m)</span><input type="number" id="vtRoomX" min="0" max="30" step=".5"></label><label><span data-vt="yPos">Top (m)</span><input type="number" id="vtRoomY" min="0" max="30" step=".5"></label></div>
+      <div class="vt-input-pair"><button class="vt-outline" type="button" id="vtApplyRoom" data-vt="applyRoom">Update room</button><button class="vt-outline" type="button" id="vtRemove" data-vt="remove">Remove</button></div>
+      <label><span data-vt="furniture">Furniture</span><select id="vtFurniture"></select></label>
+      <div class="vt-rule"></div>
+      <div class="vt-input-pair vt-add"><label><span data-vt="addRoom">Add space</span><select id="vtAddType"></select></label><button class="vt-gold" id="vtAdd" type="button" data-vt="add">+ Add</button></div>
+    </aside>
+  </div>
+  <div class="vt-panel-foot"><p data-vt="planNote">Concept sketch only. Edits are saved locally and do not alter the original 3D geometry. Dimensions exclude wall thickness, structure and required clearances; architectural review is required.</p><button class="vt-gold" id="vtPlanToBrief" type="button" data-vt="useLayout">Use plan in project brief ↗</button></div>
+</div>
+<div class="villa-tools-panel vt-assistant" id="villaAssistantPanel" role="tabpanel" aria-labelledby="villaTabAssistant" hidden>
+  <div class="vt-assist-grid">
+    <form class="vt-assist-form" id="vtAssistForm">
+      <h3 data-vt="assistTitle">Imagine your ideal villa.</h3><p data-vt="assistIntro">Tell us what you want to create. We’ll match your ideas to design directions, finishes and spaces, using your concept layout.</p>
+      <label><span data-vt="style">Design style</span><select id="vtStyle"><option value="auto" data-vt="auto">Recommend a style</option><option value="modern" data-vt="modern">Contemporary</option><option value="warm" data-vt="warm">Warm modern</option><option value="resort" data-vt="resort">Resort inspired</option><option value="classic" data-vt="classic">Timeless luxury</option></select></label>
+      <label><span data-vt="priority">What matters most?</span><select id="vtPriority"><option value="family" data-vt="priorityFamily">Family living</option><option value="hosting" data-vt="priorityHosting">Entertaining & majlis</option><option value="relax" data-vt="priorityRelax">Privacy & relaxation</option><option value="outdoor" data-vt="priorityOutdoor">Outdoor living</option><option value="work" data-vt="priorityWork">Work & flexibility</option></select></label>
+      <label><span data-vt="request">Describe your vision</span><textarea id="vtPrompt" rows="5" maxlength="800" placeholder="A modern villa with a private courtyard, natural stone and a welcoming majlis…"></textarea></label>
+      <label class="vt-check"><input id="vtUsePlan" type="checkbox" checked><span data-vt="includePlan">Consider my current floor plan</span></label>
+      <button class="vt-gold vt-wide" type="submit" data-vt="recommend">Create design direction ↗</button>
+      <p class="vt-fine" data-vt="ruleNote">Instant recommendations use design rules and our existing concept imagery, not a cloud AI model.</p>
+      <div class="vt-ai-box"><p id="vtAIStatus" aria-live="polite"></p><button id="vtAI" class="vt-outline vt-wide" type="button" hidden data-vt="aiRefine">Refine with on-device AI</button><button id="vtAIStop" class="vt-outline vt-wide" type="button" hidden data-vt="stop">Cancel AI</button></div>
+    </form>
+    <div class="vt-assist-results" id="vtResults">
+      <div class="vt-assist-placeholder" id="vtPlaceholder"><img src="images/tour-villa-cover.webp" alt="" loading="lazy" width="1536" height="1024"><div><h3 data-vt="placeholderTitle">Start with your vision.</h3><p data-vt="placeholderBody">Get a tailored style, material palette and room-planning suggestions.</p></div></div>
+      <div id="vtDirection" hidden><div class="vt-result-hero"><img id="vtResultImage" alt="" loading="lazy"><div><p data-vt="direction">YOUR DESIGN DIRECTION</p><h3 id="vtResultTitle"></h3><p id="vtResultSummary"></p></div></div><div id="vtPalette" class="vt-palette"></div><div id="vtAdvice" class="vt-advice"></div><div id="vtRefined" class="vt-refined" hidden><h4 data-vt="aiOutput">On-device AI refinements</h4><p id="vtAIText"></p></div><div class="vt-result-actions"><button id="vtUseAdvice" type="button" class="vt-gold" data-vt="useAdvice">Use in my project brief ↗</button><button type="button" id="vtCopyAdvice" class="vt-outline" data-vt="copy">Copy direction</button><a href="#materials" class="vt-outline" data-vt="browse">Browse finishes ↗</a></div><p id="vtAssistStatus" role="status" class="vt-status"></p></div>
+    </div>
+  </div>
+  <div class="vt-panel-foot"><p data-vt="assistNote">Design inspiration only. Nothing is sent automatically. Confirm feasible layouts, materials and requirements with Double M.</p></div>
+</div>
 </div></section>
 <section class="section studio-section" id="studio"><div class="shell">
   <div class="section-heading"><div><p class="overline" data-key="studioOver">INTERACTIVE DESIGN STUDIO</p><h2 data-key="studioTitle">Make it your own.</h2></div><p data-key="studioDesc">Explore different flooring, wall tones and furniture styles in one living room. See the combinations update instantly, then save your favourite look to your personal board.</p></div>
@@ -185,5 +240,6 @@
 </dialog>
 <script defer src="planner.js?v=20261221-9"></script>
 <script defer src="install-app.js?v=20261222-10"></script>
+<script defer src="villa-tools.js?v=20261222-11"></script>
 </body>
 </html>
